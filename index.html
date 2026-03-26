@@ -1,0 +1,4275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ООО «АКАЛАН» | Разработка ПО, Строительство и Бытовые услуги</title>
+<meta name="description" content="ООО АКАЛАН - Разработка программного обеспечения, строительство, отделочные и бытовые услуги. ИНН 5248047282.">
+<style>
+/* ============================================
+ООО «АКАЛАН» - Основные стили
+Полностью автономный CSS без внешних зависимостей
+============================================ */
+:root {
+/* Светлая тема */
+--bg-primary: #FFFFFF;
+--bg-secondary: #F1F5F9;
+--bg-tertiary: #E8EDF5;
+--text-main: #1A202C;
+--text-muted: #4A5568;
+--text-light: #718096;
+--accent: #0066FF;
+--accent-dark: #0044AA;
+--success: #10B981;
+--gold: #D4AF37;
+--card-bg: rgba(255, 255, 255, 0.95);
+--card-border: rgba(226, 232, 240, 0.8);
+--nav-bg: rgba(255, 255, 255, 0.98);
+--shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+--shadow-md: 0 4px 12px rgba(0,0,0,0.15);
+--shadow-lg: 0 12px 24px rgba(0,102,255,0.15);
+}
+
+.light-theme.dark {
+--bg-primary: #0F172A;
+--bg-secondary: #1E293B;
+--bg-tertiary: #334155;
+--text-main: #F1F5F9;
+--text-muted: #94A3B8;
+--text-light: #64748B;
+--card-bg: rgba(30, 41, 59, 0.95);
+--card-border: rgba(51, 65, 85, 0.8);
+--nav-bg: rgba(15, 23, 42, 0.98);
+--shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+--shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+--shadow-lg: 0 12px 24px rgba(0,102,255,0.2);
+}
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+html {
+scroll-behavior: smooth;
+font-size: 16px;
+}
+
+body {
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+background-color: var(--bg-primary);
+color: var(--text-main);
+line-height: 1.6;
+overflow-x: hidden;
+min-height: 100vh;
+transition: background-color 0.3s ease, color 0.3s ease;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+max-width: 1280px;
+margin: 0 auto;
+padding: 0 16px;
+}
+
+@media (min-width: 768px) {
+.container {
+padding: 0 24px;
+}
+}
+
+@media (min-width: 1024px) {
+.container {
+padding: 0 32px;
+}
+}
+
+.icon {
+width: 24px;
+height: 24px;
+stroke: currentColor;
+stroke-width: 2;
+fill: none;
+stroke-linecap: round;
+stroke-linejoin: round;
+}
+
+.icon-small {
+width: 16px;
+height: 16px;
+}
+
+.icon-large {
+width: 32px;
+height: 32px;
+}
+
+.back-btn {
+position: fixed;
+top: 100px;
+left: 20px;
+z-index: 40;
+background: var(--bg-primary);
+border: 1px solid var(--card-border);
+color: var(--accent);
+padding: 12px 16px;
+border-radius: 50px;
+display: none;
+align-items: center;
+gap: 8px;
+cursor: pointer;
+transition: all 0.3s ease;
+box-shadow: var(--shadow-sm);
+font-size: 14px;
+font-weight: 500;
+}
+
+.back-btn:hover {
+background: var(--bg-tertiary);
+transform: translateX(-5px);
+}
+
+.back-btn.visible {
+display: flex;
+}
+
+@media (max-width: 768px) {
+.back-btn {
+top: 80px;
+left: 10px;
+padding: 10px 14px;
+font-size: 13px;
+}
+}
+
+#scroll-top {
+position: fixed;
+bottom: 30px;
+right: 30px;
+z-index: 50;
+background: var(--accent);
+color: white;
+width: 50px;
+height: 50px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+opacity: 0;
+pointer-events: none;
+transition: all 0.3s ease;
+box-shadow: 0 4px 12px rgba(0,102,255,0.3);
+border: none;
+}
+
+#scroll-top.visible {
+opacity: 1;
+pointer-events: auto;
+}
+
+#scroll-top:hover {
+transform: translateY(-5px);
+background: var(--accent-dark);
+}
+
+.header {
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+z-index: 50;
+background: var(--nav-bg);
+backdrop-filter: blur(20px);
+-webkit-backdrop-filter: blur(20px);
+border-bottom: 1px solid var(--card-border);
+transition: all 0.3s ease;
+}
+
+.header-content {
+display: flex;
+justify-content: space-between;
+align-items: center;
+height: 64px;
+}
+
+@media (min-width: 768px) {
+.header-content {
+height: 80px;
+}
+}
+
+.logo-section {
+display: flex;
+align-items: center;
+cursor: pointer;
+flex-shrink: 0;
+}
+
+
+.logo-container {
+  width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: transparent; /* УБРАЛИ ЗЕЛЁНЫЙ ФОН */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0px solid var(--card-border);
+    overflow: hidden;
+    flex-shrink: 0;
+    margin-right: 12px;
+    padding: 0; /* УБРАЛИ ОТСТУПЫ */
+    
+}
+
+.logo-img {
+       width: 100%; /* ЗАПОЛНЯЕТ ВЕСЬ КОНТЕЙНЕР */
+    height: 100%; /* ЗАПОЛНЯЕТ ВЕСЬ КОНТЕЙНЕР */
+    object-fit: cover; /* ОБРЕЗАЕТ КРАЯ ЧТОБЫ ЗАПОЛНИТЬ */
+    object-position: center; /* ЦЕНТРИРУЕТ */
+}
+
+.logo-text {
+display: flex;
+flex-direction: column;
+min-width: 0;
+}
+
+.company-name {
+font-family: 'Montserrat', sans-serif;
+font-weight: 700;
+font-size: 16px;
+color: var(--text-main);
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+@media (min-width: 768px) {
+.company-name {
+font-size: 18px;
+}
+}
+
+.company-tagline {
+font-size: 11px;
+color: var(--text-muted);
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+@media (min-width: 768px) {
+.company-tagline {
+display: block;
+}
+}
+
+.desktop-nav {
+display: none;
+gap: 4px;
+}
+
+@media (min-width: 1024px) {
+.desktop-nav {
+display: flex;
+}
+}
+
+.nav-link {
+padding: 8px 16px;
+border-radius: 8px;
+font-size: 14px;
+font-weight: 500;
+color: var(--text-muted);
+background: transparent;
+border: none;
+cursor: pointer;
+transition: all 0.3s ease;
+white-space: nowrap;
+}
+
+.nav-link:hover {
+color: var(--accent);
+background: var(--bg-tertiary);
+}
+
+.nav-link.active {
+color: white;
+background: var(--accent);
+}
+
+.header-actions {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.theme-toggle {
+padding: 8px;
+border-radius: 8px;
+background: transparent;
+border: none;
+cursor: pointer;
+color: var(--text-muted);
+transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+background: var(--bg-tertiary);
+color: var(--accent);
+}
+
+.mobile-menu-btn {
+padding: 8px;
+border-radius: 8px;
+background: transparent;
+border: none;
+cursor: pointer;
+color: var(--text-muted);
+transition: all 0.3s ease;
+}
+
+.mobile-menu-btn:hover {
+background: var(--bg-tertiary);
+}
+
+@media (min-width: 1024px) {
+.mobile-menu-btn {
+display: none;
+}
+}
+
+.desktop-only {
+display: none;
+}
+
+@media (min-width: 1024px) {
+.desktop-only {
+display: inline-block;
+}
+}
+
+.mobile-overlay {
+position: fixed;
+inset: 0;
+background: rgba(0, 0, 0, 0.5);
+backdrop-filter: blur(4px);
+z-index: 40;
+display: none;
+}
+
+.mobile-overlay.active {
+display: block;
+}
+
+.mobile-menu {
+position: fixed;
+top: 0;
+right: 0;
+height: 100%;
+width: 280px;
+max-width: 85vw;
+z-index: 50;
+background: var(--bg-primary);
+box-shadow: var(--shadow-lg);
+border-left: 1px solid var(--card-border);
+transform: translateX(100%);
+transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-menu.active {
+transform: translateX(0);
+}
+
+.mobile-menu-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 24px;
+border-bottom: 1px solid var(--card-border);
+}
+
+.mobile-menu-title {
+font-family: 'Montserrat', sans-serif;
+font-weight: 700;
+font-size: 18px;
+color: var(--text-main);
+}
+
+.mobile-menu-close {
+padding: 8px;
+border-radius: 8px;
+background: transparent;
+border: none;
+cursor: pointer;
+color: var(--text-muted);
+transition: all 0.3s ease;
+}
+
+.mobile-menu-close:hover {
+background: var(--bg-tertiary);
+}
+
+.mobile-nav {
+padding: 16px;
+}
+
+.mobile-nav-item {
+width: 100%;
+text-align: left;
+padding: 12px 16px;
+border-radius: 8px;
+font-size: 15px;
+font-weight: 500;
+color: var(--text-muted);
+background: transparent;
+border: none;
+cursor: pointer;
+transition: all 0.2s ease;
+margin-bottom: 8px;
+}
+
+.mobile-nav-item:hover {
+color: var(--accent);
+background: var(--bg-tertiary);
+}
+
+.mobile-nav-item:active {
+background: rgba(0, 102, 255, 0.1);
+transform: scale(0.98);
+}
+
+.main-content {
+padding-top: 64px;
+min-height: 100vh;
+}
+
+@media (min-width: 768px) {
+.main-content {
+padding-top: 80px;
+}
+}
+
+.section {
+display: none;
+}
+
+.section-active {
+display: block;
+animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+from {
+opacity: 0;
+transform: translateY(20px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+.hero-section {
+position: relative;
+min-height: 70vh;
+display: flex;
+align-items: center;
+justify-content: center;
+overflow: hidden;
+}
+
+@media (min-width: 768px) {
+.hero-section {
+min-height: 85vh;
+}
+}
+
+.hero-background {
+position: absolute;
+inset: 0;
+background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+}
+
+.hero-content {
+position: relative;
+z-index: 10;
+text-align: center;
+padding-top: 64px;
+}
+
+.hero-badge {
+display: inline-flex;
+align-items: center;
+padding: 8px 16px;
+margin-bottom: 24px;
+border-radius: 50px;
+background: var(--card-bg);
+border: 1px solid rgba(0, 102, 255, 0.3);
+color: var(--accent);
+font-size: 12px;
+font-weight: 600;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+}
+
+@media (min-width: 768px) {
+.hero-badge {
+font-size: 14px;
+margin-bottom: 32px;
+}
+}
+
+.badge-dot {
+width: 8px;
+height: 8px;
+background: var(--accent);
+border-radius: 50%;
+margin-right: 8px;
+animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+0%, 100% {
+opacity: 1;
+}
+50% {
+opacity: 0.5;
+}
+}
+
+.hero-title {
+font-family: 'Montserrat', sans-serif;
+font-weight: 700;
+font-size: 32px;
+line-height: 1.2;
+margin-bottom: 24px;
+color: var(--text-main);
+}
+
+@media (min-width: 768px) {
+.hero-title {
+font-size: 48px;
+margin-bottom: 32px;
+}
+}
+
+@media (min-width: 1024px) {
+.hero-title {
+font-size: 64px;
+}
+}
+
+.hero-description {
+font-size: 16px;
+line-height: 1.6;
+margin-bottom: 32px;
+max-width: 768px;
+margin-left: auto;
+margin-right: auto;
+color: var(--text-muted);
+font-weight: 300;
+}
+
+@media (min-width: 768px) {
+.hero-description {
+font-size: 20px;
+margin-bottom: 48px;
+}
+}
+
+.hero-buttons {
+display: flex;
+flex-direction: column;
+gap: 12px;
+justify-content: center;
+}
+
+@media (min-width: 640px) {
+.hero-buttons {
+flex-direction: row;
+}
+}
+
+.stats-section {
+padding: 64px 0;
+background: #1A202C;
+}
+
+@media (min-width: 768px) {
+.stats-section {
+padding: 80px 0;
+}
+}
+
+.stats-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 16px;
+}
+
+@media (min-width: 768px) {
+.stats-grid {
+grid-template-columns: repeat(4, 1fr);
+gap: 24px;
+}
+}
+
+.stats-card {
+background: var(--bg-secondary);
+border-radius: 12px;
+padding: 24px;
+text-align: center;
+min-height: 120px;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+border: 1px solid var(--card-border);
+}
+
+@media (min-width: 768px) {
+.stats-card {
+padding: 24px;
+min-height: 140px;
+}
+}
+
+.stats-number {
+font-size: 28px;
+font-weight: 700;
+margin-bottom: 8px;
+color: var(--text-main);
+}
+
+@media (min-width: 768px) {
+.stats-number {
+font-size: 32px;
+margin-bottom: 8px;
+}
+}
+
+.stats-label {
+font-size: 11px;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+color: var(--text-light);
+}
+
+@media (min-width: 768px) {
+.stats-label {
+font-size: 12px;
+}
+}
+
+.card-panel {
+background: var(--card-bg);
+border: 1px solid var(--card-border);
+box-shadow: var(--shadow-sm);
+transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+border-radius: 16px;
+}
+.card-title,.card-panel {
+    padding: 12px; /* БЫЛО: 24px или 32px */
+     margin-bottom: 32px;
+
+}
+.card-panel:hover {
+box-shadow: var(--shadow-lg);
+border-color: var(--accent);
+transform: translateY(-5px);
+}
+
+.btn-primary {
+background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+color: white;
+border: none;
+border-radius: 50px;
+padding: 10px 24px;
+font-size: 14px;
+font-weight: 600;
+cursor: pointer;
+transition: all 0.3s ease;
+position: relative;
+overflow: hidden;
+}
+
+.btn-primary:hover {
+transform: translateY(-2px);
+box-shadow: 0 8px 16px rgba(0,102,255,0.3);
+}
+
+.btn-primary::before {
+content: '';
+position: absolute;
+top: 0;
+left: -100%;
+width: 100%;
+height: 100%;
+background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+transition: left 0.5s;
+}
+
+.btn-primary:hover::before {
+left: 100%;
+}
+
+.btn-secondary {
+background: var(--card-bg);
+color: var(--text-main);
+border: 1px solid var(--card-border);
+border-radius: 50px;
+padding: 10px 24px;
+font-size: 14px;
+font-weight: 600;
+cursor: pointer;
+transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+background: var(--bg-tertiary);
+border-color: var(--accent);
+}
+
+.btn-large {
+padding: 12px 32px;
+font-size: 16px;
+}
+
+@media (min-width: 768px) {
+.btn-large {
+padding: 16px 40px;
+font-size: 16px;
+}
+}
+
+.btn-full {
+width: 100%;
+}
+
+.btn-link {
+background: transparent;
+border: none;
+color: var(--accent);
+font-size: 14px;
+font-weight: 600;
+cursor: pointer;
+display: inline-flex;
+align-items: center;
+gap: 8px;
+transition: all 0.3s ease;
+}
+
+.btn-link:hover {
+color: var(--accent-dark);
+}
+
+.section-header {
+margin-bottom: 48px;
+}
+
+@media (min-width: 768px) {
+.section-header {
+margin-bottom: 64px;
+}
+}
+
+.section-header.text-center {
+text-align: center;
+}
+
+.section-tag {
+display: inline-block;
+font-size: 12px;
+font-weight: 600;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+color: var(--accent);
+margin-bottom: 16px;
+}
+
+@media (min-width: 768px) {
+.section-tag {
+font-size: 14px;
+margin-bottom: 16px;
+}
+}
+
+.section-title {
+font-family: 'Montserrat', sans-serif;
+font-weight: 700;
+font-size: 24px;
+color: var(--text-main);
+margin-bottom: 16px;
+}
+
+@media (min-width: 768px) {
+.section-title {
+font-size: 40px;
+margin-bottom: 24px;
+}
+}
+
+.section-subtitle {
+font-size: 16px;
+color: var(--text-muted);
+max-width: 672px;
+margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+.section-subtitle {
+font-size: 18px;
+}
+}
+
+.section-divider {
+width: 64px;
+height: 4px;
+background: linear-gradient(90deg, var(--accent), transparent);
+border-radius: 4px;
+margin: 24px auto 0;
+}
+
+@media (min-width: 768px) {
+.section-divider {
+width: 96px;
+margin: 32px auto 0;
+}
+}
+
+.about-section {
+padding: 64px 0;
+background: var(--bg-secondary);
+}
+
+@media (min-width: 768px) {
+.about-section {
+padding: 96px 0;
+}
+}
+
+.about-grid {
+display: grid;
+gap: 32px;
+}
+
+@media (min-width: 1024px) {
+.about-grid {
+grid-template-columns: repeat(2, 1fr);
+gap: 48px;
+align-items: start;
+}
+}
+
+.about-text {
+font-size: 16px;
+line-height: 1.6;
+margin-bottom: 24px;
+color: var(--text-muted);
+}
+
+@media (min-width: 768px) {
+.about-text {
+font-size: 18px;
+margin-bottom: 24px;
+}
+}
+
+.features-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 16px;
+margin-bottom: 24px;
+}
+
+@media (min-width: 768px) {
+.features-grid {
+gap: 16px;
+margin-bottom: 32px;
+}
+}
+
+.feature-card {
+padding: 16px;
+border-radius: 12px;
+background: var(--card-bg);
+border: 1px solid var(--card-border);
+}
+
+.feature-icon {
+width: 32px;
+height: 32px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+margin-bottom: 8px;
+}
+
+.feature-icon.success {
+background: rgba(16, 185, 129, 0.1);
+color: var(--success);
+}
+
+.feature-title {
+font-size: 14px;
+font-weight: 600;
+color: var(--text-main);
+margin-bottom: 4px;
+}
+
+.feature-description {
+font-size: 12px;
+color: var(--text-light);
+}
+
+/* ИСПРАВЛЕНО: Увеличенная карточка руководства */
+.director-section {
+display: flex;
+align-items: center;
+padding: 20px;
+border-radius: 12px;
+background: var(--bg-tertiary);
+margin-bottom: 24px;
+min-height: 100px;
+}
+
+.director-avatar {
+width: 72px;
+height: 72px;
+border-radius: 50%;
+background: linear-gradient(135deg, rgba(0, 102, 255, 0.2) 0%, rgba(0, 68, 170, 0.2) 100%);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 28px;
+font-weight: 700;
+color: var(--text-main);
+border: 2px solid var(--card-border);
+flex-shrink: 0;
+margin-right: 20px;
+}
+
+.director-info {
+flex: 1;
+min-width: 0;
+}
+
+.director-name {
+font-size: 18px;
+font-weight: 600;
+color: var(--text-main);
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+@media (min-width: 768px) {
+.director-name {
+font-size: 20px;
+}
+}
+
+.director-position {
+font-size: 15px;
+color: var(--accent);
+margin-top: 4px;
+}
+
+.director-inn {
+font-size: 13px;
+color: var(--text-light);
+margin-top: 6px;
+}
+
+.company-info-list {
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+
+.info-item {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 14px;
+border-radius: 8px;
+background: var(--bg-primary);
+}
+
+.info-label {
+font-size: 14px;
+color: var(--text-muted);
+}
+
+.info-value {
+font-size: 14px;
+font-weight: 500;
+color: var(--text-main);
+}
+
+.info-value.success {
+color: var(--success);
+}
+
+.services-preview-section {
+padding: 64px 0;
+background: var(--bg-primary);
+}
+
+@media (min-width: 768px) {
+.services-preview-section {
+padding: 96px 0;
+}
+}
+
+.services-grid {
+display: grid;
+gap: 24px;
+}
+
+@media (min-width: 768px) {
+.services-grid {
+grid-template-columns: repeat(3, 1fr);
+gap: 32px;
+}
+}
+
+.service-card {
+padding: 32px;
+cursor: pointer;
+position: relative;
+overflow: hidden;
+}
+
+.service-card::before {
+content: '';
+position: absolute;
+inset: 0;
+background: linear-gradient(135deg, rgba(0, 102, 255, 0.05) 0%, transparent 100%);
+opacity: 0;
+transition: opacity 0.3s ease;
+border-radius: inherit;
+}
+
+.service-card:hover::before {
+opacity: 1;
+}
+
+.service-icon {
+width: 64px;
+height: 64px;
+border-radius: 16px;
+background: linear-gradient(135deg, rgba(0, 102, 255, 0.2) 0%, rgba(0, 68, 170, 0.2) 100%);
+display: flex;
+align-items: center;
+justify-content: center;
+margin-bottom: 24px;
+border: 1px solid var(--card-border);
+}
+
+.service-title {
+font-size: 18px;
+font-weight: 700;
+color: var(--text-main);
+margin-bottom: 12px;
+}
+
+@media (min-width: 768px) {
+.service-title {
+font-size: 20px;
+margin-bottom: 12px;
+}
+}
+
+.service-description {
+font-size: 14px;
+line-height: 1.6;
+margin-bottom: 24px;
+color: var(--text-muted);
+}
+
+@media (min-width: 768px) {
+.service-description {
+font-size: 16px;
+margin-bottom: 24px;
+}
+}
+
+.price-tag {
+display: inline-block;
+padding: 6px 12px;
+border-radius: 8px;
+background: linear-gradient(135deg, var(--bg-tertiary) 0%, var(--bg-secondary) 100%);
+border: 1px solid var(--accent);
+color: var(--accent);
+font-size: 12px;
+font-weight: 600;
+margin-bottom: 16px;
+}
+
+@media (min-width: 768px) {
+.price-tag {
+font-size: 14px;
+margin-bottom: 16px;
+}
+}
+
+.service-link {
+font-size: 14px;
+font-weight: 600;
+color: var(--accent);
+}
+
+.household-services-section {
+padding: 64px 0;
+background: var(--bg-secondary);
+}
+
+@media (min-width: 768px) {
+.household-services-section {
+padding: 96px 0;
+}
+}
+
+.household-services-grid {
+display: grid;
+gap: 24px;
+}
+
+@media (min-width: 768px) {
+.household-services-grid {
+grid-template-columns: repeat(2, 1fr);
+gap: 24px;
+}
+}
+
+@media (min-width: 1024px) {
+.household-services-grid {
+grid-template-columns: repeat(5, 1fr);
+gap: 24px;
+}
+}
+
+/* ИСПРАВЛЕНО: Карточки бытовых услуг с одинаковой высотой кнопок */
+.household-service-card {
+padding: 24px;
+display: flex;
+flex-direction: column;
+height: 100%;
+}
+
+@media (min-width: 1024px) {
+.household-service-card {
+padding: 24px;
+}
+}
+
+.household-service-card .service-icon {
+margin-bottom: 16px;
+}
+
+.household-service-card .service-title {
+margin-bottom: 12px;
+}
+
+.household-service-card .service-description {
+flex: 1;
+margin-bottom: 16px;
+min-height: 80px;
+}
+
+.household-service-card .price-tag {
+margin-bottom: auto;
+}
+
+.household-service-card .btn-primary {
+margin-top: 16px;
+}
+
+.advantages-section {
+padding: 64px 0;
+background: var(--bg-primary);
+}
+
+@media (min-width: 768px) {
+.advantages-section {
+padding: 96px 0;
+}
+}
+
+.advantages-grid {
+display: grid;
+gap: 24px;
+}
+
+@media (min-width: 768px) {
+.advantages-grid {
+grid-template-columns: repeat(2, 1fr);
+gap: 24px;
+}
+}
+
+@media (min-width: 1024px) {
+.advantages-grid {
+grid-template-columns: repeat(4, 1fr);
+gap: 24px;
+}
+}
+
+.advantage-card {
+padding: 24px;
+text-align: center;
+}
+
+.advantage-icon {
+width: 56px;
+height: 56px;
+border-radius: 50%;
+background: var(--bg-tertiary);
+display: flex;
+align-items: center;
+justify-content: center;
+margin: 0 auto 16px;
+color: var(--accent);
+}
+
+.advantage-title {
+font-size: 16px;
+font-weight: 600;
+color: var(--text-main);
+margin-bottom: 8px;
+}
+
+.advantage-description {
+font-size: 14px;
+color: var(--text-muted);
+}
+
+.contacts-preview-section {
+padding: 64px 0;
+background: var(--bg-secondary);
+}
+
+@media (min-width: 768px) {
+.contacts-preview-section {
+padding: 96px 0;
+}
+}
+
+.contacts-preview-grid {
+display: grid;
+gap: 24px;
+margin-bottom: 32px;
+}
+
+@media (min-width: 768px) {
+.contacts-preview-grid {
+grid-template-columns: repeat(3, 1fr);
+gap: 24px;
+margin-bottom: 32px;
+}
+}
+
+.contact-preview-card {
+padding: 24px;
+text-align: center;
+}
+
+.contact-icon {
+width: 48px;
+height: 48px;
+border-radius: 50%;
+background: var(--bg-tertiary);
+display: flex;
+align-items: center;
+justify-content: center;
+margin: 0 auto 16px;
+color: var(--accent);
+}
+
+.contact-title {
+font-size: 16px;
+font-weight: 600;
+color: var(--text-main);
+margin-bottom: 8px;
+}
+
+.contact-value-wrapper {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+flex-wrap: wrap;
+}
+
+.contact-value {
+font-size: 14px;
+color: var(--accent);
+text-decoration: none;
+}
+
+.contact-value:hover {
+text-decoration: underline;
+}
+
+.copy-btn {
+padding: 4px 8px;
+border-radius: 4px;
+background: var(--bg-tertiary);
+border: 1px solid var(--card-border);
+color: var(--text-muted);
+cursor: pointer;
+transition: all 0.2s ease;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.copy-btn:hover {
+background: var(--accent);
+color: white;
+border-color: var(--accent);
+}
+
+.breadcrumbs {
+display: flex;
+align-items: center;
+font-size: 14px;
+color: var(--text-muted);
+margin-bottom: 24px;
+flex-wrap: wrap;
+}
+
+@media (min-width: 768px) {
+.breadcrumbs {
+margin-bottom: 32px;
+}
+}
+
+.breadcrumb-item {
+cursor: pointer;
+transition: color 0.3s ease;
+}
+
+.breadcrumb-item:hover {
+color: var(--accent);
+}
+
+.breadcrumb-item.active {
+color: var(--text-main);
+cursor: default;
+}
+
+.breadcrumb-item:not(:last-child) {
+margin-right: 8px;
+}
+
+.page-title {
+font-family: 'Montserrat', sans-serif;
+font-weight: 700;
+font-size: 28px;
+color: var(--text-main);
+margin-bottom: 24px;
+}
+
+@media (min-width: 768px) {
+.page-title {
+font-size: 40px;
+margin-bottom: 24px;
+}
+}
+
+.page-text {
+font-size: 16px;
+line-height: 1.6;
+margin-bottom: 24px;
+color: var(--text-muted);
+}
+
+@media (min-width: 768px) {
+.page-text {
+font-size: 18px;
+margin-bottom: 24px;
+}
+}
+
+.about-page-grid {
+display: grid;
+gap: 32px;
+}
+
+@media (min-width: 1024px) {
+.about-page-grid {
+grid-template-columns: repeat(2, 1fr);
+gap: 48px;
+}
+}
+
+/* ИСПРАВЛЕНО: Увеличенные карточки на странице О компании */
+.about-page-card {
+padding: 40px;
+}
+
+.card-title {
+font-size: 18px;
+font-weight: 700;
+color: var(--text-main);
+margin-bottom: 24px;
+padding-bottom: 16px;
+border-bottom: 1px solid var(--card-border);
+}
+
+@media (min-width: 768px) {
+.card-title {
+font-size: 20px;
+margin-bottom: 24px;
+}
+}
+
+.card-text {
+font-size: 14px;
+line-height: 1.6;
+color: var(--text-muted);
+}
+
+@media (min-width: 768px) {
+.card-text {
+font-size: 16px;
+}
+}
+
+.data-list {
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+
+.data-item {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding-bottom: 12px;
+border-bottom: 1px solid var(--card-border);
+}
+
+.data-item:last-child {
+border-bottom: none;
+padding-bottom: 0;
+}
+
+.data-label {
+font-size: 14px;
+color: var(--text-muted);
+}
+
+.data-value {
+font-size: 14px;
+color: var(--text-main);
+text-align: right;
+}
+
+.data-value.code {
+font-family: monospace;
+background: rgba(0, 102, 255, 0.1);
+padding: 4px 8px;
+border-radius: 4px;
+}
+
+.data-value.success {
+color: var(--success);
+background: rgba(16, 185, 129, 0.1);
+padding: 4px 8px;
+border-radius: 4px;
+font-weight: 600;
+}
+
+.services-category {
+margin-bottom: 48px;
+}
+
+@media (min-width: 768px) {
+.services-category {
+margin-bottom: 64px;
+}
+}
+
+.category-header {
+display: flex;
+align-items: center;
+margin-bottom: 24px;
+}
+
+@media (min-width: 768px) {
+.category-header {
+margin-bottom: 32px;
+}
+}
+
+.category-divider {
+width: 4px;
+height: 32px;
+background: linear-gradient(180deg, var(--accent), transparent);
+border-radius: 4px;
+margin-right: 16px;
+}
+
+@media (min-width: 768px) {
+.category-divider {
+height: 40px;
+margin-right: 16px;
+}
+}
+
+.category-title {
+font-size: 20px;
+font-weight: 700;
+color: var(--text-main);
+}
+
+@media (min-width: 768px) {
+.category-title {
+font-size: 28px;
+}
+}
+
+.services-category-grid {
+display: grid;
+gap: 16px;
+}
+
+@media (min-width: 768px) {
+.services-category-grid {
+grid-template-columns: repeat(2, 1fr);
+gap: 24px;
+}
+}
+
+@media (min-width: 1024px) {
+.services-category-grid {
+grid-template-columns: repeat(4, 1fr);
+gap: 24px;
+}
+}
+
+.service-item-card {
+padding: 24px;
+display: flex;
+flex-direction: column;
+}
+
+.service-item-header {
+display: flex;
+align-items: center;
+margin-bottom: 12px;
+}
+
+.okved-code {
+font-family: monospace;
+font-size: 12px;
+font-weight: 700;
+color: var(--accent);
+background: rgba(0, 102, 255, 0.1);
+padding: 4px 8px;
+border-radius: 8px;
+margin-right: 12px;
+flex-shrink: 0;
+}
+
+.service-item-title {
+font-size: 16px;
+font-weight: 600;
+color: var(--text-main);
+}
+
+.service-item-description {
+font-size: 14px;
+color: var(--text-muted);
+margin-bottom: 16px;
+flex: 1;
+}
+
+.documents-grid {
+display: grid;
+gap: 24px;
+margin-bottom: 48px;
+}
+
+@media (min-width: 1024px) {
+.documents-grid {
+grid-template-columns: repeat(2, 1fr);
+gap: 32px;
+margin-bottom: 48px;
+}
+}
+
+.documents-category {
+padding: 32px;
+}
+
+.category-title-with-icon {
+display: flex;
+align-items: center;
+font-size: 18px;
+font-weight: 700;
+color: var(--text-main);
+margin-bottom: 24px;
+}
+
+@media (min-width: 768px) {
+.category-title-with-icon {
+font-size: 20px;
+margin-bottom: 24px;
+}
+}
+
+.document-list {
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+
+.document-link {
+display: flex;
+align-items: center;
+padding: 16px;
+border-radius: 8px;
+background: var(--bg-secondary);
+text-decoration: none;
+transition: all 0.3s ease;
+}
+
+.document-link:hover {
+background: var(--bg-tertiary);
+transform: translateX(8px);
+}
+
+.document-icon {
+width: 32px;
+height: 32px;
+color: var(--accent);
+margin-right: 16px;
+flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+.document-icon {
+width: 32px;
+height: 32px;
+margin-right: 16px;
+}
+}
+
+.document-info {
+flex: 1;
+min-width: 0;
+}
+
+.document-name {
+font-size: 14px;
+font-weight: 500;
+color: var(--text-main);
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+@media (min-width: 768px) {
+.document-name {
+font-size: 16px;
+}
+}
+
+.document-date {
+font-size: 12px;
+color: var(--text-light);
+}
+
+@media (min-width: 768px) {
+.document-date {
+font-size: 14px;
+}
+}
+
+.okved-section {
+padding: 32px;
+}
+
+.okved-grid {
+display: grid;
+gap: 12px;
+}
+
+@media (min-width: 768px) {
+.okved-grid {
+grid-template-columns: repeat(2, 1fr);
+gap: 16px;
+}
+}
+
+@media (min-width: 1024px) {
+.okved-grid {
+grid-template-columns: repeat(3, 1fr);
+gap: 16px;
+}
+}
+
+.okved-item {
+display: flex;
+align-items: center;
+padding: 12px;
+border-radius: 8px;
+background: var(--bg-tertiary);
+}
+
+.okved-code {
+font-family: monospace;
+font-size: 14px;
+color: var(--accent);
+margin-right: 12px;
+flex-shrink: 0;
+}
+
+.okved-name {
+font-size: 14px;
+color: var(--text-muted);
+}
+
+.contacts-page-grid {
+display: grid;
+gap: 32px;
+}
+
+@media (min-width: 1024px) {
+.contacts-page-grid {
+grid-template-columns: repeat(2, 1fr);
+gap: 48px;
+}
+}
+
+.contacts-info {
+display: flex;
+flex-direction: column;
+gap: 24px;
+}
+
+/* ИСПРАВЛЕНО: Выровненные контактные карточки */
+.contact-detail-card {
+padding: 24px;
+display: flex;
+align-items: flex-start;
+gap: 16px;
+min-height: 100px;
+}
+
+.contact-icon-wrapper {
+width: 48px;
+height: 48px;
+border-radius: 50%;
+background: var(--bg-tertiary);
+display: flex;
+align-items: center;
+justify-content: center;
+color: var(--accent);
+flex-shrink: 0;
+}
+
+.contact-detail-content {
+flex: 1;
+min-width: 0;
+display: flex;
+flex-direction: column;
+justify-content: center;
+}
+
+.contact-detail-title {
+font-size: 16px;
+font-weight: 600;
+color: var(--text-main);
+margin-bottom: 8px;
+}
+
+.contact-detail-value {
+font-size: 14px;
+color: var(--text-muted);
+word-break: break-word;
+display: flex;
+align-items: center;
+gap: 8px;
+flex-wrap: wrap;
+}
+
+.contact-detail-hours {
+font-size: 12px;
+color: var(--text-light);
+margin-top: 8px;
+}
+
+.phone-link {
+display: inline-block;
+padding: 8px 16px;
+border-radius: 8px;
+background: linear-gradient(135deg, var(--bg-tertiary) 0%, var(--bg-secondary) 100%);
+border: 1px solid var(--accent);
+color: var(--accent);
+font-size: 14px;
+font-weight: 600;
+text-decoration: none;
+transition: all 0.3s ease;
+}
+
+.phone-link:hover {
+background: var(--accent);
+color: white;
+}
+
+.requisites-grid {
+display: grid;
+gap: 16px;
+}
+
+@media (min-width: 768px) {
+.requisites-grid {
+grid-template-columns: repeat(2, 1fr);
+gap: 16px;
+}
+}
+
+.requisite-item {
+display: flex;
+flex-direction: column;
+gap: 4px;
+}
+
+.requisite-item.full-width {
+grid-column: 1 / -1;
+}
+
+.requisite-label {
+font-size: 12px;
+color: var(--text-light);
+}
+
+.requisite-value {
+font-size: 14px;
+font-family: monospace;
+color: var(--text-main);
+background: var(--bg-tertiary);
+padding: 8px 12px;
+border-radius: 8px;
+}
+
+.requisite-value.code {
+font-family: monospace;
+}
+
+.map-container {
+height: 256px;
+overflow: hidden;
+border-radius: 16px;
+}
+
+@media (min-width: 768px) {
+.map-container {
+height: 320px;
+}
+}
+
+.map-frame {
+width: 100%;
+height: 100%;
+border: none;
+}
+
+.contact-form-card {
+padding: 32px;
+}
+
+.contact-form {
+display: flex;
+flex-direction: column;
+gap: 20px;
+}
+
+.form-group {
+display: flex;
+flex-direction: column;
+gap: 8px;
+}
+
+.form-label {
+font-size: 14px;
+color: var(--text-muted);
+}
+
+.form-input,
+.form-textarea {
+padding: 12px 16px;
+border-radius: 8px;
+background: var(--bg-secondary);
+border: 1px solid var(--card-border);
+color: var(--text-main);
+font-size: 14px;
+transition: all 0.3s ease;
+font-family: inherit;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+background: var(--bg-primary);
+border-color: var(--accent);
+box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+outline: none;
+}
+
+.form-textarea {
+resize: vertical;
+min-height: 120px;
+}
+
+.form-checkbox {
+display: flex;
+align-items: flex-start;
+gap: 8px;
+}
+
+.checkbox-input {
+margin-top: 2px;
+accent-color: var(--accent);
+}
+
+.checkbox-label {
+font-size: 12px;
+color: var(--text-muted);
+line-height: 1.5;
+}
+
+.link {
+color: var(--accent);
+text-decoration: none;
+}
+
+.link:hover {
+text-decoration: underline;
+}
+
+.faq-section {
+    padding: 48px 0;
+    background: var(--bg-secondary);
+}
+
+@media (min-width: 768px) {
+    .faq-section {
+        padding: 64px 0;
+    }
+}
+
+.faq-container {
+    max-width: 896px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.faq-item {
+    overflow: hidden;
+}
+
+.faq-question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-main);
+    transition: all 0.3s ease;
+}
+
+@media (min-width: 768px) {
+    .faq-question {
+        padding: 16px 20px;
+        font-size: 15px;
+    }
+}
+
+.faq-question:hover {
+    color: var(--accent);
+}
+
+.faq-question-text {
+    flex: 1;
+    padding-right: 16px;
+}
+
+.faq-icon {
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+.faq-icon.rotate {
+    transform: rotate(180deg);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.faq-answer.active {
+    max-height: 500px;
+}
+
+.faq-answer-content {
+    padding: 0 20px 16px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+@media (min-width: 768px) {
+    .faq-answer-content {
+        padding: 0 20px 16px;
+        font-size: 14px;
+    }
+}
+
+.footer {
+background: var(--bg-primary);
+border-top: 1px solid var(--card-border);
+padding: 48px 0 24px;
+}
+
+@media (min-width: 768px) {
+.footer {
+padding: 64px 0 32px;
+}
+}
+
+.footer-grid {
+display: grid;
+gap: 32px;
+margin-bottom: 32px;
+}
+
+@media (min-width: 768px) {
+.footer-grid {
+grid-template-columns: repeat(4, 1fr);
+gap: 32px;
+margin-bottom: 48px;
+}
+}
+
+.footer-company {
+grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+.footer-company {
+grid-column: 1 / 3;
+}
+}
+
+.footer-logo-section {
+display: flex;
+align-items: center;
+margin-bottom: 16px;
+}
+
+.footer-description {
+font-size: 14px;
+color: var(--text-muted);
+margin-bottom: 16px;
+max-width: 448px;
+}
+
+.social-links {
+display: flex;
+gap: 12px;
+}
+
+.social-link {
+width: 40px;
+height: 40px;
+border-radius: 50%;
+background: var(--card-bg);
+border: 1px solid var(--card-border);
+display: flex;
+align-items: center;
+justify-content: center;
+color: var(--text-muted);
+transition: all 0.3s ease;
+text-decoration: none;
+}
+
+.social-link:hover {
+color: var(--accent);
+border-color: var(--accent);
+}
+
+.footer-title {
+font-size: 16px;
+font-weight: 700;
+color: var(--text-main);
+margin-bottom: 16px;
+}
+
+.footer-links {
+list-style: none;
+display: flex;
+flex-direction: column;
+gap: 8px;
+}
+
+.footer-links li button {
+background: transparent;
+border: none;
+color: var(--text-muted);
+font-size: 14px;
+cursor: pointer;
+transition: color 0.3s ease;
+padding: 0;
+text-align: left;
+}
+
+.footer-links li button:hover {
+color: var(--accent);
+}
+
+.footer-contact-list {
+list-style: none;
+display: flex;
+flex-direction: column;
+gap: 8px;
+}
+
+.footer-contact-item {
+display: flex;
+align-items: center;
+gap: 8px;
+font-size: 14px;
+color: var(--text-muted);
+}
+
+.footer-contact-item.code {
+font-family: monospace;
+padding-left: 24px;
+}
+
+.footer-privacy {
+border-top: 1px solid var(--card-border);
+padding-top: 24px;
+margin-bottom: 24px;
+}
+
+.privacy-toggle {
+width: 100%;
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 16px 0;
+background: transparent;
+border: none;
+cursor: pointer;
+text-align: left;
+font-size: 16px;
+font-weight: 600;
+color: var(--text-main);
+}
+
+.privacy-toggle-text {
+flex: 1;
+}
+
+.privacy-arrow {
+transition: transform 0.3s ease;
+}
+
+.privacy-arrow.rotate {
+transform: rotate(180deg);
+}
+
+.policy-content {
+max-height: 0;
+overflow: hidden;
+transition: max-height 0.5s ease;
+}
+
+.policy-content.active {
+max-height: 2000px;
+}
+
+.policy-text {
+padding: 24px;
+font-size: 14px;
+line-height: 1.6;
+color: var(--text-muted);
+}
+
+.policy-text p {
+margin-bottom: 16px;
+}
+
+.policy-text p:last-child {
+margin-bottom: 0;
+}
+
+.footer-bottom {
+border-top: 1px solid var(--card-border);
+padding-top: 24px;
+display: flex;
+flex-direction: column;
+gap: 8px;
+text-align: center;
+font-size: 12px;
+color: var(--text-light);
+}
+
+@media (min-width: 768px) {
+.footer-bottom {
+flex-direction: row;
+justify-content: space-between;
+text-align: left;
+font-size: 12px;
+}
+}
+
+.cookie-banner {
+position: fixed;
+bottom: -100%;
+left: 0;
+right: 0;
+z-index: 100;
+background: var(--bg-primary);
+border-top: 1px solid var(--card-border);
+box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+padding: 16px;
+transition: bottom 0.5s ease;
+}
+
+@media (min-width: 768px) {
+.cookie-banner {
+padding: 16px 24px;
+}
+}
+
+.cookie-banner.show {
+bottom: 0;
+}
+
+.cookie-content {
+display: flex;
+flex-direction: column;
+gap: 16px;
+align-items: center;
+}
+
+@media (min-width: 768px) {
+.cookie-content {
+flex-direction: row;
+justify-content: space-between;
+align-items: center;
+}
+}
+
+.cookie-text {
+flex: 1;
+}
+
+.cookie-title {
+font-size: 14px;
+font-weight: 600;
+color: var(--text-main);
+margin-bottom: 4px;
+}
+
+.cookie-description {
+font-size: 12px;
+color: var(--text-muted);
+}
+
+.cookie-buttons {
+display: flex;
+gap: 12px;
+}
+
+.modal-overlay {
+position: fixed;
+inset: 0;
+background: rgba(0, 0, 0, 0.6);
+backdrop-filter: blur(4px);
+z-index: 100;
+display: none;
+align-items: center;
+justify-content: center;
+padding: 16px;
+}
+
+.modal-overlay.active {
+display: flex;
+}
+
+.modal {
+background: var(--bg-primary);
+border-radius: 16px;
+padding: 24px;
+width: 100%;
+max-width: 512px;
+max-height: 90vh;
+overflow-y: auto;
+position: relative;
+transform: scale(0.95);
+opacity: 0;
+transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (min-width: 768px) {
+.modal {
+padding: 32px;
+}
+}
+
+.modal-overlay.active .modal {
+transform: scale(1);
+opacity: 1;
+}
+
+.modal-close {
+position: absolute;
+top: 16px;
+right: 16px;
+padding: 8px;
+border-radius: 8px;
+background: transparent;
+border: none;
+cursor: pointer;
+color: var(--text-muted);
+transition: all 0.3s ease;
+}
+
+.modal-close:hover {
+background: var(--bg-tertiary);
+color: var(--text-main);
+}
+
+.modal-title {
+font-size: 20px;
+font-weight: 700;
+color: var(--text-main);
+margin-bottom: 8px;
+}
+
+@media (min-width: 768px) {
+.modal-title {
+font-size: 24px;
+margin-bottom: 8px;
+}
+}
+
+.modal-service {
+font-size: 14px;
+color: var(--accent);
+margin-bottom: 24px;
+}
+
+.modal-form {
+display: flex;
+flex-direction: column;
+gap: 16px;
+}
+
+.toast {
+position: fixed;
+bottom: 16px;
+right: 16px;
+z-index: 100;
+background: var(--bg-primary);
+border: 1px solid var(--card-border);
+border-radius: 12px;
+padding: 12px 16px;
+display: flex;
+align-items: center;
+gap: 12px;
+transform: translateX(100%);
+opacity: 0;
+transition: all 0.3s ease;
+box-shadow: var(--shadow-md);
+}
+
+@media (min-width: 768px) {
+.toast {
+bottom: 24px;
+right: 24px;
+padding: 16px 24px;
+}
+}
+
+.toast.show {
+transform: translateX(0);
+opacity: 1;
+}
+
+.toast-icon {
+width: 32px;
+height: 32px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+}
+
+.toast-icon.success {
+background: rgba(16, 185, 129, 0.2);
+color: var(--success);
+}
+
+.toast-content {
+flex: 1;
+min-width: 0;
+}
+
+.toast-title {
+font-size: 14px;
+font-weight: 600;
+color: var(--text-main);
+}
+
+.toast-message {
+font-size: 12px;
+color: var(--text-muted);
+}
+
+.text-center {
+text-align: center;
+}
+
+.text-accent {
+color: var(--accent);
+}
+
+.text-white {
+color: white;
+}
+
+.text-success {
+color: var(--success);
+}
+
+.text-gradient {
+background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+
+.code {
+font-family: monospace;
+}
+
+.success {
+color: var(--success);
+}
+
+.gold {
+color: var(--gold);
+}
+
+.fade-in {
+animation: fadeIn 0.8s ease forwards;
+opacity: 0;
+transform: translateY(30px);
+}
+
+.fade-in-up {
+animation: fadeInUp 0.8s ease forwards;
+opacity: 0;
+transform: translateY(40px);
+}
+
+@keyframes fadeIn {
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+@keyframes fadeInUp {
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+@media (max-width: 375px) {
+html {
+font-size: 14px;
+}
+.hero-title {
+font-size: 28px;
+}
+.section-title {
+font-size: 24px;
+}
+.container {
+padding: 0 12px;
+}
+}
+
+html {
+scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+width: 8px;
+}
+
+::-webkit-scrollbar-track {
+background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+background: linear-gradient(180deg, var(--accent), var(--accent-dark));
+border-radius: 4px;
+}
+
+::selection {
+background: var(--accent);
+color: white;
+}
+
+a {
+color: var(--accent);
+text-decoration: none;
+transition: color 0.3s ease;
+}
+
+a:hover {
+color: var(--accent-dark);
+}
+
+img {
+max-width: 100%;
+height: auto;
+}
+
+input, textarea, select, button {
+font-family: inherit;
+font-size: inherit;
+}
+
+button {
+cursor: pointer;
+}
+
+ul, ol {
+list-style: none;
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+}
+
+.flex {
+display: flex;
+}
+
+.flex-col {
+flex-direction: column;
+}
+
+.items-center {
+align-items: center;
+}
+
+.justify-center {
+justify-content: center;
+}
+
+.justify-between {
+justify-content: space-between;
+}
+
+.gap-4 {
+gap: 16px;
+}
+
+.grid {
+display: grid;
+}
+
+.mt-4 {
+margin-top: 16px;
+}
+
+.mb-4 {
+margin-bottom: 16px;
+}
+
+.p-4 {
+padding: 16px;
+}
+
+.w-full {
+width: 100%;
+}
+
+.h-full {
+height: 100%;
+}
+
+.overflow-hidden {
+overflow: hidden;
+}
+
+.relative {
+position: relative;
+}
+
+.fixed {
+position: fixed;
+}
+
+.absolute {
+position: absolute;
+}
+
+.z-10 {
+z-index: 10;
+}
+
+.z-40 {
+z-index: 40;
+}
+
+.z-50 {
+z-index: 50;
+}
+
+.z-100 {
+z-index: 100;
+}
+
+.opacity-0 {
+opacity: 0;
+}
+
+.pointer-events-none {
+pointer-events: none;
+}
+
+.transform {
+transform: translateX(100%);
+}
+
+.transition {
+transition: all 0.3s ease;
+}
+</style>
+</head>
+<body class="light-theme">
+<!-- Кнопка Назад -->
+<button id="back-btn" class="back-btn" onclick="goBack()">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+</svg>
+<span>Назад</span>
+</button>
+
+<!-- Кнопка Вверх -->
+<div id="scroll-top" onclick="scrollToTop()">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+</svg>
+</div>
+
+<!-- Навигация -->
+<header class="header glass-nav">
+<div class="container">
+<div class="header-content">
+<div class="logo-section" onclick="router('home')">
+<div class="logo-container">
+<img src="LOGO.png" alt="Логотип АКАЛАН" class="logo-img">
+</div>
+<div class="logo-text">
+<span class="company-name">ООО «АКАЛАН»</span>
+<span class="company-tagline">Технологии • Строительство • Быт</span>
+</div>
+</div>
+
+<nav class="desktop-nav">
+<button class="nav-link active" data-page="home" onclick="router('home')">Главная</button>
+<button class="nav-link" data-page="about" onclick="router('about')">О компании</button>
+<button class="nav-link" data-page="services" onclick="router('services')">Услуги</button>
+<button class="nav-link" data-page="documents" onclick="router('documents')">Документы</button>
+<button class="nav-link" data-page="contacts" onclick="router('contacts')">Контакты</button>
+</nav>
+
+<div class="header-actions">
+<button class="theme-toggle" onclick="toggleTheme()" title="Переключить тему">
+<svg id="theme-icon" class="icon" viewBox="0 0 24 24">
+<path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+</svg>
+</button>
+<button class="btn-primary desktop-only" onclick="openModal('general')">Связаться</button>
+<button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M4 6h16M4 12h16M4 18h16"/>
+</svg>
+</button>
+</div>
+</div>
+</div>
+</header>
+
+<!-- Мобильное меню -->
+<div id="mobile-menu-overlay" class="mobile-overlay" onclick="toggleMobileMenu()"></div>
+<div id="mobile-menu" class="mobile-menu">
+<div class="mobile-menu-header">
+<span class="mobile-menu-title">Меню</span>
+<button class="mobile-menu-close" onclick="toggleMobileMenu()">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M6 18L18 6M6 6l12 12"/>
+</svg>
+</button>
+</div>
+<nav class="mobile-nav">
+<button class="mobile-nav-item" onclick="router('home'); toggleMobileMenu()">Главная</button>
+<button class="mobile-nav-item" onclick="router('about'); toggleMobileMenu()">О компании</button>
+<button class="mobile-nav-item" onclick="router('services'); toggleMobileMenu()">Услуги</button>
+<button class="mobile-nav-item" onclick="router('documents'); toggleMobileMenu()">Документы</button>
+<button class="mobile-nav-item" onclick="router('contacts'); toggleMobileMenu()">Контакты</button>
+</nav>
+</div>
+
+<!-- Основной контент -->
+<main class="main-content">
+<!-- ГЛАВНАЯ СТРАНИЦА -->
+<section id="view-home" class="section section-active">
+<!-- Hero секция -->
+<div class="hero-section">
+<div class="hero-background"></div>
+<div class="hero-content container">
+<div class="hero-badge fade-in">
+<span class="badge-dot"></span>
+Основано в 2024 году
+</div>
+<h1 class="hero-title fade-in">
+Технологии <span class="text-gradient">и Строительство</span><br>в единой экосистеме
+</h1>
+<p class="hero-description fade-in">
+ООО «АКАЛАН» — комплексные решения: от разработки ПО до строительства и бытовых услуг.
+</p>
+<div class="hero-buttons fade-in">
+<button class="btn-primary btn-large" onclick="router('services')">Наши услуги</button>
+<button class="btn-secondary btn-large" onclick="openModal('general')">Оставить заявку</button>
+</div>
+</div>
+</div>
+
+<!-- Stats Section -->
+<div class="stats-section">
+<div class="container">
+<div class="stats-grid">
+<div class="stats-card fade-in-up">
+<div class="stats-number text-accent">2024</div>
+<div class="stats-label">Год основания</div>
+</div>
+<div class="stats-card fade-in-up">
+<div class="stats-number text-accent">20+</div>
+<div class="stats-label">Видов деятельности</div>
+</div>
+<div class="stats-card fade-in-up">
+<div class="stats-number text-accent">100%</div>
+<div class="stats-label">Прозрачность</div>
+</div>
+<div class="stats-card fade-in-up">
+<div class="stats-number text-success">УСН</div>
+<div class="stats-label">Налогообложение</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- About Company -->
+<div class="about-section">
+<div class="container">
+<div class="about-grid">
+<div class="about-content fade-in-up">
+<span class="section-tag">О компании</span>
+<h2 class="section-title">ООО «АКАЛАН» — ваш надежный партнер</h2>
+<p class="about-text">
+Современная компания, объединяющая передовые цифровые технологии, классическое строительство и бытовые услуги. Мы работаем на рынке с 2024 года.
+</p>
+<p class="about-text">
+Наша миссия — обеспечивать прозрачность процессов и высокое качество на каждом этапе, от проектирования ПО до уборки вашего офиса.
+</p>
+<div class="features-grid">
+<div class="feature-card">
+<div class="feature-icon success">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+</svg>
+</div>
+<div class="feature-title">Официальная регистрация</div>
+<div class="feature-description">ЕГРЮЛ от 24.07.2024</div>
+</div>
+<div class="feature-card">
+<div class="feature-icon success">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+</svg>
+</div>
+<div class="feature-title">Полная документация</div>
+<div class="feature-description">По ГОСТ и СНиП</div>
+</div>
+<div class="feature-card">
+<div class="feature-icon success">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+</svg>
+</div>
+<div class="feature-title">Работа по договору</div>
+<div class="feature-description">С гарантией качества</div>
+</div>
+<div class="feature-card">
+<div class="feature-icon success">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+</svg>
+</div>
+<div class="feature-title">Оптимальное налогообложение</div>
+<div class="feature-description">УСН</div>
+</div>
+</div>
+<button class="btn-link" onclick="router('about')">
+Подробнее о компании
+<svg class="icon icon-small" viewBox="0 0 24 24">
+<path d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+</svg>
+</button>
+</div>
+<div class="about-card card-panel fade-in-up">
+<h3 class="card-title">Руководство компании</h3>
+<div class="director-section">
+<div class="director-avatar">КА</div>
+<div class="director-info">
+<div class="director-name">Ковальская Анна Львовна</div>
+<div class="director-position">Генеральный директор</div>
+<div class="director-inn">ИНН 524406092542</div>
+</div>
+</div>
+<div class="company-info-list">
+<div class="info-item">
+<span class="info-label">Регион деятельности</span>
+<span class="info-value">Нижегородская область</span>
+</div>
+<div class="info-item">
+<span class="info-label">Город</span>
+<span class="info-value">Нижний Новгород</span>
+</div>
+<div class="info-item">
+<span class="info-label">Регистрация</span>
+<span class="info-value">24.07.2024</span>
+</div>
+<div class="info-item">
+<span class="info-label">Статус</span>
+<span class="info-value success">Действующее</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Services Preview -->
+<div class="services-preview-section">
+<div class="container">
+<div class="section-header text-center">
+<span class="section-tag">Направления работы</span>
+<h2 class="section-title">Ключевые направления</h2>
+<div class="section-divider"></div>
+</div>
+<div class="services-grid">
+<div class="service-card card-panel fade-in-up" onclick="router('services')">
+<div class="service-icon">
+<svg class="icon icon-large" viewBox="0 0 24 24">
+<path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+</svg>
+</div>
+<h3 class="service-title">IT & Разработка</h3>
+<p class="service-description">Создание ПО, базы данных, хостинг и IT-консалтинг</p>
+<div class="price-tag">от 50 000 ₽</div>
+<span class="service-link">Подробнее →</span>
+</div>
+<div class="service-card card-panel fade-in-up" onclick="router('services')">
+<div class="service-icon">
+<svg class="icon icon-large" viewBox="0 0 24 24">
+<path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+</svg>
+</div>
+<h3 class="service-title">Строительство</h3>
+<p class="service-description">Возведение зданий, производство металлоконструкций</p>
+<div class="price-tag">от 500 000 ₽</div>
+<span class="service-link">Подробнее →</span>
+</div>
+<div class="service-card card-panel fade-in-up" onclick="router('services')">
+<div class="service-icon">
+<svg class="icon icon-large" viewBox="0 0 24 24">
+<path d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+</svg>
+</div>
+<h3 class="service-title">Отделка & Дизайн</h3>
+<p class="service-description">Штукатурные, малярные работы, дизайн интерьера</p>
+<div class="price-tag">от 100 000 ₽</div>
+<span class="service-link">Подробнее →</span>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Household Services -->
+ 
+<div class="household-services-section">
+<div class="container">
+<div class="section-header text-center">
+<span class="section-tag">Сервис для вас</span>
+<h2 class="section-title">Бытовые услуги</h2>
+<p class="section-subtitle">Для дома, офиса и дачи</p>
+<div class="section-divider"></div>
+</div>
+<div class="household-services-grid">
+<div class="household-service-card card-panel fade-in-up">
+<div class="service-icon">
+<svg class="icon icon-large" viewBox="0 0 24 24">
+<path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+</svg>
+</div>
+<h3 class="service-title">Клининг</h3>
+<p class="service-description">Профессиональная уборка квартир, офисов и помещений после ремонта.</p>
+<div class="price-tag">от 3 000 ₽</div>
+<button class="btn-primary btn-full" onclick="openModal('Клининг')">Заказать</button>
+</div>
+<div class="household-service-card card-panel fade-in-up">
+<div class="service-icon">
+<svg class="icon icon-large" viewBox="0 0 24 24">
+<path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+<path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+</svg>
+</div>
+<h3 class="service-title">Муж на час</h3>
+<p class="service-description">Мелкий бытовой ремонт, сборка мебели, установка сантехники.</p>
+<div class="price-tag">от 500 ₽</div>
+<button class="btn-primary btn-full" onclick="openModal('Муж на час')">Заказать</button>
+</div>
+<div class="household-service-card card-panel fade-in-up">
+<div class="service-icon">
+<svg class="icon icon-large" viewBox="0 0 24 24">
+<path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+</svg>
+</div>
+<h3 class="service-title">Вывоз мусора</h3>
+<p class="service-description">Вывоз строительного и бытового мусора, погрузка и утилизация.</p>
+<div class="price-tag">от 3 500 ₽</div>
+<button class="btn-primary btn-full" onclick="openModal('Вывоз мусора')">Заказать</button>
+</div>
+<div class="household-service-card card-panel fade-in-up">
+<div class="service-icon">
+<svg class="icon icon-large" viewBox="0 0 24 24">
+<path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+</svg>
+</div>
+<h3 class="service-title">IT-помощь</h3>
+<p class="service-description">Настройка компьютеров, установка ПО, удаление вирусов.</p>
+<div class="price-tag">от 800 ₽</div>
+<button class="btn-primary btn-full" onclick="openModal('IT-помощь')">Заказать</button>
+</div>
+<div class="household-service-card card-panel fade-in-up">
+<div class="service-icon">
+<svg class="icon icon-large" viewBox="0 0 24 24">
+<path d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+</svg>
+</div>
+<h3 class="service-title">Благоустройство</h3>
+<p class="service-description">Уход за участком, покос травы, посадка растений, уборка снега.</p>
+<div class="price-tag">от 650 ₽</div>
+<button class="btn-primary btn-full" onclick="openModal('Благоустройство')">Заказать</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Advantages -->
+<div class="advantages-section">
+<div class="container">
+<div class="section-header text-center">
+<span class="section-tag">Преимущества</span>
+<h2 class="section-title">Почему выбирают нас</h2>
+</div>
+<div class="advantages-grid">
+<div class="advantage-card card-panel fade-in-up">
+<div class="advantage-icon">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+</svg>
+</div>
+<h3 class="advantage-title">Единый подрядчик</h3>
+<p class="advantage-description">Полный цикл работ от проекта до сдачи</p>
+</div>
+<div class="advantage-card card-panel fade-in-up">
+<div class="advantage-icon">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+</svg>
+</div>
+<h3 class="advantage-title">Полная документация</h3>
+<p class="advantage-description">Все документы по ГОСТ и СНиП</p>
+</div>
+<div class="advantage-card card-panel fade-in-up">
+<div class="advantage-icon">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+</svg>
+</div>
+<h3 class="advantage-title">Официально</h3>
+<p class="advantage-description">Работа по договору с гарантией</p>
+</div>
+<div class="advantage-card card-panel fade-in-up">
+<div class="advantage-icon">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+</svg>
+</div>
+<h3 class="advantage-title">Индивидуальный подход</h3>
+<p class="advantage-description">Решения под ваши задачи</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Contacts Preview -->
+<div class="contacts-preview-section">
+<div class="container">
+<div class="section-header text-center">
+<span class="section-tag">Свяжитесь с нами</span>
+<h2 class="section-title">Контакты</h2>
+</div>
+<div class="contacts-preview-grid">
+<div class="contact-preview-card card-panel fade-in-up">
+<div class="contact-icon">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+</svg>
+</div>
+<h3 class="contact-title">E-mail</h3>
+<div class="contact-value-wrapper">
+<a href="mailto:AKALAN.HQ@YANDEX.RU" class="contact-value">AKALAN.HQ@YANDEX.RU</a>
+<button class="copy-btn" onclick="copyToClipboard('AKALAN.HQ@YANDEX.RU')" title="Скопировать">
+<svg class="icon icon-small" viewBox="0 0 24 24">
+<path d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+</svg>
+</button>
+</div>
+</div>
+<div class="contact-preview-card card-panel fade-in-up">
+<div class="contact-icon">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+</svg>
+</div>
+<h3 class="contact-title">Адрес</h3>
+<p class="contact-value">Нижегородская область, г. Нижний Новгород</p>
+</div>
+<div class="contact-preview-card card-panel fade-in-up">
+<div class="contact-icon">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+</svg>
+</div>
+<h3 class="contact-title">Режим работы</h3>
+<p class="contact-value">Пн-Пт: 9:00 - 18:00</p>
+</div>
+</div>
+<div class="text-center">
+<button class="btn-primary btn-large" onclick="router('contacts')">Все контакты</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- О КОМПАНИИ -->
+<section id="view-about" class="section section-hidden">
+<div class="container">
+<div class="breadcrumbs fade-in">
+<span class="breadcrumb-item" onclick="router('home')">Главная</span>
+<svg class="icon icon-small" viewBox="0 0 24 24">
+<path d="M9 5l7 7-7 7"/>
+</svg>
+<span class="breadcrumb-item active">О компании</span>
+</div>
+<div class="about-page-grid">
+<div class="about-page-content fade-in-up">
+<span class="section-tag">О нас</span>
+<h1 class="page-title">ООО «АКАЛАН»</h1>
+<p class="page-text">
+Современная компания, объединяющая передовые цифровые технологии и классическое строительство. Мы работаем на рынке Нижегородской области с 2024 года.
+</p>
+<p class="page-text">
+Наша миссия — предоставлять комплексные решения для бизнеса и частных заказчиков, обеспечивая прозрачность процессов и высокое качество на каждом этапе.
+</p>
+<div class="director-card card-panel">
+<h3 class="card-title">Руководитель</h3>
+<div class="director-section">
+<div class="director-avatar">КА</div>
+<div class="director-info">
+<div class="director-name">Ковальская Анна Львовна</div>
+<div class="director-position">Генеральный директор</div>
+<div class="director-inn">ИНН 524406092542</div>
+</div>
+</div>
+</div>
+<div class="card-panel">
+<h3 class="card-title">Наша деятельность</h3>
+<p class="card-text">
+Основной вид деятельности: Разработка компьютерного программного обеспечения (ОКВЭД 62.01). Дополнительно мы занимаемся строительством, отделочными работами, производством металлоконструкций и другими смежными направлениями.
+</p>
+</div>
+</div>
+<div class="about-page-card card-panel fade-in-up">
+<h3 class="card-title">Регистрационные данные</h3>
+<div class="data-list">
+<div class="data-item">
+<span class="data-label">Полное наименование</span>
+<span class="data-value">ООО "АКАЛАН"</span>
+</div>
+<div class="data-item">
+<span class="data-label">ОГРН</span>
+<span class="data-value code">1245200019459</span>
+</div>
+<div class="data-item">
+<span class="data-label">ИНН</span>
+<span class="data-value code">5248047282</span>
+</div>
+<div class="data-item">
+<span class="data-label">КПП</span>
+<span class="data-value code">524801001</span>
+</div>
+<div class="data-item">
+<span class="data-label">Дата регистрации</span>
+<span class="data-value">24.07.2024</span>
+</div>
+<div class="data-item">
+<span class="data-label">Рег. орган</span>
+<span class="data-value">МИ ФНС № 15 по Нижегородской области</span>
+</div>
+<div class="data-item">
+<span class="data-label">Налоговый режим</span>
+<span class="data-value success">УСН</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- УСЛУГИ -->
+<section id="view-services" class="section section-hidden">
+<div class="container">
+<div class="breadcrumbs fade-in">
+<span class="breadcrumb-item" onclick="router('home')">Главная</span>
+<svg class="icon icon-small" viewBox="0 0 24 24">
+<path d="M9 5l7 7-7 7"/>
+</svg>
+<span class="breadcrumb-item active">Услуги</span>
+</div>
+<div class="section-header text-center fade-in">
+<span class="section-tag">Что мы предлагаем</span>
+<h1 class="page-title">Наши услуги</h1>
+<p class="section-subtitle">Полный спектр работ согласно официальным кодам ОКВЭД</p>
+</div>
+
+<!-- IT Services -->
+<div class="services-category fade-in-up">
+<div class="category-header">
+<div class="category-divider"></div>
+<h2 class="category-title">IT и Информационные технологии</h2>
+</div>
+<div class="services-category-grid">
+<div class="service-item-card card-panel">
+<div class="service-item-header">
+<div class="okved-code">62.01</div>
+<h3 class="service-item-title">Разработка ПО</h3>
+</div>
+<p class="service-item-description">Создание компьютерного программного обеспечения</p>
+<div class="price-tag">от 50 000 ₽</div>
+<button class="btn-primary btn-full" onclick="openModal('Разработка ПО')">Заказать</button>
+</div>
+<div class="service-item-card card-panel">
+<div class="service-item-header">
+<div class="okved-code">63.11</div>
+<h3 class="service-item-title">Обработка данных</h3>
+</div>
+<p class="service-item-description">Хостинг, размещение информации</p>
+<div class="price-tag">от 30 000 ₽</div>
+<button class="btn-primary btn-full" onclick="openModal('Обработка данных')">Заказать</button>
+</div>
+<div class="service-item-card card-panel">
+<div class="service-item-header">
+<div class="okved-code">62.09</div>
+<h3 class="service-item-title">IT Консалтинг</h3>
+</div>
+<p class="service-item-description">Деятельность в области ИТ</p>
+<div class="price-tag">от 20 000 ₽</div>
+<button class="btn-primary btn-full" onclick="openModal('IT Консалтинг')">Заказать</button>
+</div>
+<div class="service-item-card card-panel">
+<div class="service-item-header">
+<div class="okved-code">63.99</div>
+<h3 class="service-item-title">Инфо-службы</h3>
+</div>
+<p class="service-item-description">Информационные службы прочая</p>
+<div class="price-tag">от 25 000 ₽</div>
+<button class="btn-primary btn-full" onclick="openModal('Инфо-службы')">Заказать</button>
+</div>
+</div>
+</div>
+
+<!-- Construction -->
+<div class="services-category fade-in-up">
+<div class="category-header">
+<div class="category-divider"></div>
+<h2 class="category-title">Строительство и Металлоконструкции</h2>
+</div>
+<div class="services-category-grid">
+<div class="service-item-card card-panel">
+<div class="service-item-header">
+<div class="okved-code">41.20</div>
+<h3 class="service-item-title">Строительство зданий</h3>
+</div>
+<p class="service-item-description">Возведение жилых и нежилых зданий</p>
+<div class="price-tag">от 500 000 ₽</div>
+<button class="btn-primary btn-full" onclick="openModal('Строительство зданий')">Заказать</button>
+</div>
+<div class="service-item-card card-panel">
+<div class="service-item-header">
+<div class="okved-code">25.11</div>
+<h3 class="service-item-title">Металлоконструкции</h3>
+</div>
+<p class="service-item-description">Производство металлических конструкций</p>
+<div class="price-tag">от 200 000 ₽</div>
+<button class="btn-primary btn-full" onclick="openModal('Металлоконструкции')">Заказать</button>
+</div>
+<div class="service-item-card card-panel">
+<div class="service-item-header">
+<div class="okved-code">43.11</div>
+<h3 class="service-item-title">Снос зданий</h3>
+</div>
+<p class="service-item-description">Разборка и снос зданий</p>
+<div class="price-tag">от 100 000 ₽</div>
+<button class="btn-primary btn-full" onclick="openModal('Снос зданий')">Заказать</button>
+</div>
+</div>
+</div>
+
+<!-- Finishing -->
+<div class="services-category fade-in-up">
+<div class="category-header">
+<div class="category-divider"></div>
+<h2 class="category-title">Отделочные работы</h2>
+</div>
+
+<div class="services-category-grid">
+<div class="service-item-card card-panel">
+<div class="service-item-header">
+<div class="okved-code">43.31</div>
+<h3 class="service-item-title">Штукатурные работы</h3>
+</div>
+<div class="price-tag">от 50 000 ₽</div>
+<button class="btn-primary btn-full" onclick="openModal('Штукатурные работы')">Заказать</button>
+</div>
+<div class="service-item-card card-panel">
+<div class="service-item-header">
+<div class="okved-code">43.32</div>
+<h3 class="service-item-title">Столярные работы</h3>
+</div>
+<div class="price-tag">от 40 000 ₽</div>
+<button class="btn-primary btn-full" onclick="openModal('Столярные работы')">Заказать</button>
+</div>
+<div class="service-item-card card-panel">
+<div class="service-item-header">
+<div class="okved-code">43.33</div>
+<h3 class="service-item-title">Полы и облицовка</h3>
+</div>
+<div class="price-tag">от 60 000 ₽</div>
+<button class="btn-primary btn-full" onclick="openModal('Полы и облицовка')">Заказать</button>
+</div>
+<div class="service-item-card card-panel">
+<div class="service-item-header">
+<div class="okved-code">43.34</div>
+<h3 class="service-item-title">Малярные работы</h3>
+</div>
+<div class="price-tag">от 35 000 ₽</div>
+<button class="btn-primary btn-full" onclick="openModal('Малярные работы')">Заказать</button>
+
+
+</div>
+
+</div>
+<!-- Household Services Category -->
+<div class="services-category fade-in-up">
+<div class="category-header">
+<div class="category-divider"></div>
+<h2 class="category-title">Бытовые услуги</h2>
+</div>
+<div class="services-category-grid">
+
+<!-- Клининг -->
+<div class="service-item-card card-panel">
+<div class="service-item-header">
+<div class="okved-code">81.22</div>
+<h3 class="service-item-title">Клининг</h3>
+</div>
+<p class="service-item-description">Профессиональная уборка квартир, офисов и помещений после ремонта</p>
+<div class="price-tag">от 3 000 ₽</div>
+<button class="btn-primary btn-full" onclick="openModal('Клининг')">Заказать</button>
+</div>
+
+<!-- Муж на час -->
+<div class="service-item-card card-panel">
+<div class="service-item-header">
+<div class="okved-code">95.29</div>
+<h3 class="service-item-title">Муж на час</h3>
+</div>
+<p class="service-item-description">Мелкий бытовой ремонт, сборка мебели, установка сантехники</p>
+<div class="price-tag">от 500 ₽</div>
+<button class="btn-primary btn-full" onclick="openModal('Муж на час')">Заказать</button>
+</div>
+
+<!-- Вывоз мусора -->
+<div class="service-item-card card-panel">
+<div class="service-item-header">
+<div class="okved-code">38.11</div>
+<h3 class="service-item-title">Вывоз мусора</h3>
+</div>
+<p class="service-item-description">Вывоз строительного и бытового мусора, погрузка и утилизация</p>
+<div class="price-tag">от 3 500 ₽</div>
+<button class="btn-primary btn-full" onclick="openModal('Вывоз мусора')">Заказать</button>
+</div>
+
+<!-- IT-помощь -->
+<div class="service-item-card card-panel">
+<div class="service-item-header">
+<div class="okved-code">62.02</div>
+<h3 class="service-item-title">IT-помощь</h3>
+</div>
+<p class="service-item-description">Настройка компьютеров, установка ПО, удаление вирусов</p>
+<div class="price-tag">от 800 ₽</div>
+<button class="btn-primary btn-full" onclick="openModal('IT-помощь')">Заказать</button>
+</div>
+
+<!-- Благоустройство -->
+<div class="service-item-card card-panel">
+<div class="service-item-header">
+<div class="okved-code">81.30</div>
+<h3 class="service-item-title">Благоустройство</h3>
+</div>
+<p class="service-item-description">Уход за участком, покос травы, посадка растений, уборка снега</p>
+<div class="price-tag">от 650 ₽</div>
+<button class="btn-primary btn-full" onclick="openModal('Благоустройство')">Заказать</button>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ДОКУМЕНТЫ -->
+<section id="view-documents" class="section section-hidden">
+<div class="container">
+<div class="breadcrumbs fade-in">
+<span class="breadcrumb-item" onclick="router('home')">Главная</span>
+<svg class="icon icon-small" viewBox="0 0 24 24">
+<path d="M9 5l7 7-7 7"/>
+</svg>
+<span class="breadcrumb-item active">Документы</span>
+</div>
+<div class="section-header text-center fade-in">
+<span class="section-tag">Документация</span>
+<h1 class="page-title">Документы компании</h1>
+<p class="section-subtitle">Официальные документы и информация о юридическом лице</p>
+</div>
+
+<div class="documents-grid">
+<div class="documents-category card-panel fade-in-up">
+<h3 class="category-title-with-icon">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+</svg>
+Учредительные документы
+</h3>
+<div class="document-list">
+<a href="#" class="document-link">
+<svg class="icon document-icon" viewBox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+</svg>
+<div class="document-info">
+<div class="document-name">Устав ООО «АКАЛАН»</div>
+<div class="document-date">Дата: 18.07.2024</div>
+</div>
+</a>
+<a href="#" class="document-link">
+<svg class="icon document-icon" viewBox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+</svg>
+<div class="document-info">
+<div class="document-name">Решение о создании</div>
+<div class="document-date">№1 от 18.07.2024</div>
+</div>
+</a>
+<a href="#" class="document-link">
+<svg class="icon document-icon" viewBox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+</svg>
+<div class="document-info">
+<div class="document-name">Выписка из ЕГРЮЛ</div>
+<div class="document-date">от 22.03.2026 № ЮЭ9965-26-50640408</div>
+</div>
+</a>
+</div>
+</div>
+
+<div class="documents-category card-panel fade-in-up">
+<h3 class="category-title-with-icon">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+</svg>
+Налоговые документы
+</h3>
+<div class="document-list">
+<a href="#" class="document-link">
+<svg class="icon document-icon" viewBox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+</svg>
+<div class="document-info">
+<div class="document-name">Уведомление о переходе на УСН</div>
+<div class="document-date">Форма 26.2-1</div>
+</div>
+</a>
+<a href="#" class="document-link">
+<svg class="icon document-icon" viewBox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+</svg>
+<div class="document-info">
+<div class="document-name">Свидетельство ИНН/КПП</div>
+<div class="document-date">5248047282 / 524801001</div>
+</div>
+</a>
+<a href="#" class="document-link">
+<svg class="icon document-icon" viewBox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+</svg>
+<div class="document-info">
+<div class="document-name">Свидетельство ОГРН</div>
+<div class="document-date">1245200019459 от 24.07.2024</div>
+</div>
+</a>
+</div>
+</div>
+
+<div class="documents-category card-panel fade-in-up">
+<h3 class="category-title-with-icon">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+</svg>
+Документы Социального фонда
+</h3>
+<div class="document-list">
+<a href="#" class="document-link">
+<svg class="icon document-icon" viewBox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+</svg>
+<div class="document-info">
+<div class="document-name">Регистрация в СФР (ОПС)</div>
+<div class="document-date">№ 1308748944 от 30.07.2024</div>
+</div>
+</a>
+<a href="#" class="document-link">
+<svg class="icon document-icon" viewBox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+</svg>
+<div class="document-info">
+<div class="document-name">Регистрация в СФР (ОСС)</div>
+<div class="document-date">от 03.02.2025</div>
+</div>
+</a>
+</div>
+</div>
+
+<div class="documents-category card-panel fade-in-up">
+<h3 class="category-title-with-icon">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>
+</svg>
+Правовая информация
+</h3>
+<div class="document-list">
+<a href="#" onclick="togglePrivacyContent(); return false;" class="document-link">
+<svg class="icon document-icon" viewBox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+</svg>
+<div class="document-info">
+<div class="document-name">Политика конфиденциальности</div>
+<div class="document-date">Актуальная версия</div>
+</div>
+</a>
+<a href="#" class="document-link">
+<svg class="icon document-icon" viewBox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+</svg>
+<div class="document-info">
+<div class="document-name">Пользовательское соглашение</div>
+<div class="document-date">Для клиентов и партнеров</div>
+</div>
+</a>
+<a href="#" class="document-link">
+<svg class="icon document-icon" viewBox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+</svg>
+<div class="document-info">
+<div class="document-name">Реквизиты компании</div>
+<div class="document-date">Для выставления счетов</div>
+</div>
+</a>
+</div>
+</div>
+</div>
+
+<div class="okved-section card-panel fade-in-up">
+<h3 class="card-title">Коды ОКВЭД</h3>
+<div class="okved-grid">
+<div class="okved-item"><span class="okved-code">62.01</span><span class="okved-name">Разработка ПО</span></div>
+<div class="okved-item"><span class="okved-code">25.11</span><span class="okved-name">Металлоконструкции</span></div>
+<div class="okved-item"><span class="okved-code">41.20</span><span class="okved-name">Строительство зданий</span></div>
+<div class="okved-item"><span class="okved-code">43.11</span><span class="okved-name">Снос зданий</span></div>
+<div class="okved-item"><span class="okved-code">43.31-43.39</span><span class="okved-name">Отделочные работы</span></div>
+<div class="okved-item"><span class="okved-code">43.91-43.99</span><span class="okved-name">Спец. работы</span></div>
+<div class="okved-item"><span class="okved-code">63.11</span><span class="okved-name">Обработка данных</span></div>
+<div class="okved-item"><span class="okved-code">74.10</span><span class="okved-name">Дизайн</span></div>
+<div class="okved-item"><span class="okved-code">81.22-81.30</span><span class="okved-name">Уборка и благоустройство</span></div>
+<div class="okved-item"><span class="okved-code">62.09</span><span class="okved-name">IT-консалтинг</span></div>
+<div class="okved-item"><span class="okved-code">63.99</span><span class="okved-name">Инфо-службы</span></div>
+<div class="okved-item"><span class="okved-code">47.91</span><span class="okved-name">Интернет-торговля</span></div>
+<div class="okved-item"><span class="okved-code">88.10</span><span class="okved-name">Социальные услуги</span></div>
+<div class="okved-item"><span class="okved-code">63.11.1</span><span class="okved-name">Базы данных</span></div>
+<div class="okved-item"><span class="okved-code">81.29</span><span class="okved-name">Уборка прочая</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- КОНТАКТЫ -->
+<section id="view-contacts" class="section section-hidden">
+<div class="container">
+<div class="breadcrumbs fade-in">
+<span class="breadcrumb-item" onclick="router('home')">Главная</span>
+<svg class="icon icon-small" viewBox="0 0 24 24">
+<path d="M9 5l7 7-7 7"/>
+</svg>
+<span class="breadcrumb-item active">Контакты</span>
+</div>
+<div class="section-header text-center fade-in">
+<span class="section-tag">Свяжитесь с нами</span>
+<h1 class="page-title">Контакты</h1>
+<p class="section-subtitle">Готовы обсудить ваш проект? Напишите нам!</p>
+</div>
+
+<div class="contacts-page-grid">
+<div class="contacts-info fade-in-up">
+<div class="contact-detail-card card-panel">
+<div class="contact-icon-wrapper">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+</svg>
+</div>
+<div class="contact-detail-content">
+<h3 class="contact-detail-title">Юридический адрес</h3>
+<p class="contact-detail-value">606408, Нижегородская область, М.О. Балахнинский, г. Балахна, ул. 40 лет Пионерской организации, д. 2, кв. 40</p>
+</div>
+</div>
+
+<div class="contact-detail-card card-panel">
+<div class="contact-icon-wrapper">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+</svg>
+</div>
+<div class="contact-detail-content">
+<h3 class="contact-detail-title">E-mail</h3>
+<div class="contact-detail-value">
+<span>AKALAN.HQ@YANDEX.RU</span>
+<button class="copy-btn" onclick="copyToClipboard('AKALAN.HQ@YANDEX.RU')" title="Скопировать">
+<svg class="icon icon-small" viewBox="0 0 24 24">
+<path d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+</svg>
+</button>
+</div>
+</div>
+</div>
+
+<div class="contact-detail-card card-panel">
+<div class="contact-icon-wrapper">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+</svg>
+</div>
+<div class="contact-detail-content">
+<h3 class="contact-detail-title">Телефон</h3>
+<div class="contact-detail-value">
+<a href="tel:+79030409464" class="phone-link">+7 (903) 040-94-64</a>
+<button class="copy-btn" onclick="copyToClipboard('+79030409464')" title="Скопировать">
+<svg class="icon icon-small" viewBox="0 0 24 24">
+<path d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+</svg>
+</button>
+</div>
+<p class="contact-detail-hours">Пн-Пт: 9:00 - 18:00</p>
+</div>
+</div>
+
+<div class="card-panel">
+<h3 class="card-title">Реквизиты</h3>
+<div class="requisites-grid">
+<div class="requisite-item">
+<span class="requisite-label">ИНН</span>
+<span class="requisite-value code">5248047282</span>
+</div>
+<div class="requisite-item">
+<span class="requisite-label">КПП</span>
+<span class="requisite-value code">524801001</span>
+</div>
+<div class="requisite-item full-width">
+<span class="requisite-label">ОГРН</span>
+<span class="requisite-value code">1245200019459</span>
+</div>
+<div class="requisite-item full-width">
+<span class="requisite-label">Рег. номер в СФР</span>
+<span class="requisite-value code">1308748944</span>
+</div>
+</div>
+</div>
+
+<div class="map-container card-panel">
+<iframe src="https://yandex.ru/map-widget/v1/?ll=43.4283%2C56.4600&z=15&text=Балахна%20ул%2040%20лет%20Пионерской%20организации%202" width="100%" height="100%" frameborder="0" allowfullscreen="true" class="map-frame"></iframe>
+</div>
+</div>
+
+<div class="contact-form-card card-panel fade-in-up">
+<h3 class="card-title">Написать нам</h3>
+<form id="contact-form" class="contact-form" onsubmit="handleFormSubmit(event)">
+<div class="form-group">
+<label class="form-label">Ваше имя *</label>
+<input type="text" class="form-input" required placeholder="Иван Иванов">
+</div>
+<div class="form-group">
+<label class="form-label">E-mail *</label>
+<input type="email" class="form-input" required placeholder="example@mail.ru">
+</div>
+<div class="form-group">
+<label class="form-label">Телефон</label>
+<input type="tel" class="form-input" placeholder="+7 (___) ___-__-__">
+</div>
+<div class="form-group">
+<label class="form-label">Сообщение *</label>
+<textarea class="form-textarea" rows="4" required placeholder="Опишите ваш проект..."></textarea>
+</div>
+<div class="form-checkbox">
+<input type="checkbox" required id="consent" class="checkbox-input">
+<label for="consent" class="checkbox-label">
+Я принимаю <a href="#" onclick="togglePrivacyContent(); return false;" class="link">политику конфиденциальности</a> и согласен на обработку персональных данных
+</label>
+</div>
+<button type="submit" class="btn-primary btn-full btn-large">
+<span>Отправить сообщение</span>
+</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FAQ Section -->
+<section class="faq-section">
+<div class="container">
+<div class="section-header text-center">
+<span class="section-tag">FAQ</span>
+<h2 class="section-title">Частые вопросы</h2>
+</div>
+<div class="faq-container">
+<div class="faq-item card-panel">
+<button class="faq-question" onclick="toggleFaq(1)">
+<span class="faq-question-text">Какие услуги вы предоставляете?</span>
+<svg id="faq-icon-1" class="icon icon-small faq-icon" viewBox="0 0 24 24">
+<path d="M19 9l-7 7-7-7"/>
+</svg>
+</button>
+<div id="faq-answer-1" class="faq-answer">
+<div class="faq-answer-content">
+Мы предоставляем услуги в сфере IT (разработка ПО, хостинг, IT-консалтинг), строительства (возведение зданий, отделочные работы, производство металлоконструкций) и бытовые услуги (клининг, муж на час, вывоз мусора). Полный список доступен в разделе "Услуги".
+</div>
+</div>
+</div>
+
+<div class="faq-item card-panel">
+<button class="faq-question" onclick="toggleFaq(2)">
+<span class="faq-question-text">Как заказать услугу?</span>
+<svg id="faq-icon-2" class="icon icon-small faq-icon" viewBox="0 0 24 24">
+<path d="M19 9l-7 7-7-7"/>
+</svg>
+</button>
+<div id="faq-answer-2" class="faq-answer">
+<div class="faq-answer-content">
+Вы можете оставить заявку через форму на сайте, позвонить нам по телефону +7 (903) 040-94-64 или написать на электронную почту. Мы свяжемся с вами в течение рабочего дня для обсуждения деталей.
+</div>
+</div>
+</div>
+
+<div class="faq-item card-panel">
+<button class="faq-question" onclick="toggleFaq(3)">
+<span class="faq-question-text">Работаете ли вы по договору?</span>
+<svg id="faq-icon-3" class="icon icon-small faq-icon" viewBox="0 0 24 24">
+<path d="M19 9l-7 7-7-7"/>
+</svg>
+</button>
+<div id="faq-answer-3" class="faq-answer">
+<div class="faq-answer-content">
+Да, все работы выполняются строго по договору с предоставлением всей необходимой документации. Мы работаем официально (ОГРН 1245200019459, ИНН 5248047282).
+</div>
+</div>
+</div>
+
+<div class="faq-item card-panel">
+<button class="faq-question" onclick="toggleFaq(4)">
+<span class="faq-question-text">Какие сроки выполнения работ?</span>
+<svg id="faq-icon-4" class="icon icon-small faq-icon" viewBox="0 0 24 24">
+<path d="M19 9l-7 7-7-7"/>
+</svg>
+</button>
+<div id="faq-answer-4" class="faq-answer">
+<div class="faq-answer-content">
+Сроки зависят от типа и объема работ. Для IT-проектов — от 2 недель, для строительных работ — от 1 месяца. Бытовые услуги выполняются в день обращения или по согласованию. Точные сроки обсуждаются индивидуально.
+</div>
+</div>
+</div>
+
+<div class="faq-item card-panel">
+<button class="faq-question" onclick="toggleFaq(5)">
+<span class="faq-question-text">Есть ли гарантия на работы?</span>
+<svg id="faq-icon-5" class="icon icon-small faq-icon" viewBox="0 0 24 24">
+<path d="M19 9l-7 7-7-7"/>
+</svg>
+</button>
+<div id="faq-answer-5" class="faq-answer">
+<div class="faq-answer-content">
+Да, мы предоставляем гарантию на все виды работ. Срок гарантии зависит от типа услуги и указывается в договоре. Для строительных работ гарантия составляет до 5 лет.
+</div>
+</div>
+</div>
+
+<div class="faq-item card-panel">
+<button class="faq-question" onclick="toggleFaq(6)">
+<span class="faq-question-text">Можно ли получить консультацию?</span>
+<svg id="faq-icon-6" class="icon icon-small faq-icon" viewBox="0 0 24 24">
+<path d="M19 9l-7 7-7-7"/>
+</svg>
+</button>
+<div id="faq-answer-6" class="faq-answer">
+<div class="faq-answer-content">
+Первичная консультация бесплатна. Вы можете связаться с нами любым удобным способом — по телефону, электронной почте или через форму на сайте.
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-company">
+<div class="footer-logo-section">
+<div class="logo-container">
+<img src="LOGO.png" alt="Логотип" class="logo-img">
+</div>
+<div class="logo-text">
+<span class="company-name">ООО «АКАЛАН»</span>
+<span class="company-tagline">Технологии • Строительство</span>
+</div>
+</div>
+<p class="footer-description">
+Инновационные решения в сфере IT и строительства.
+</p>
+<div class="social-links">
+<a href="tel:+79030409464" class="social-link" title="Телефон">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+</svg>
+</a>
+<a href="mailto:AKALAN.HQ@YANDEX.RU" class="social-link" title="Email">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+</svg>
+</a>
+<a href="https://vk.com" target="_blank" class="social-link" title="ВКонтакте">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M15.073 2H8.937C5.007 2 2 5.007 2 8.937v6.125C2 18.993 5.007 22 8.937 22h6.125C18.993 22 22 18.993 22 15.062V8.937C22 5.007 18.993 2 15.073 2zM17.9 13.28c.35.35.52.7.52 1.05 0 .52-.35.87-1.05.87h-2.45c-.7 0-1.22-.35-1.57-.87-.52-.7-1.05-1.05-1.57-1.05-.35 0-.52.17-.52.7v1.92c0 .35-.17.52-.7.52h-1.4c-.52 0-.87-.35-.87-.87V11.7c0-1.4.87-2.45 2.45-2.45 1.05 0 1.75.52 2.1 1.4.35.7.87 1.05 1.22 1.05.35 0 .52-.35.52-.87V9.6c0-.52.17-.7.7-.7h1.4c.52 0 .87.35.87.87v2.1c0 .7-.17 1.05-.52 1.4z"/>
+</svg>
+</a>
+<a href="https://dzen.ru" target="_blank" class="social-link" title="Дзен">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+</svg>
+</a>
+<a href="https://rutube.ru" target="_blank" class="social-link" title="Rutube">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/>
+</svg>
+</a>
+</div>
+</div>
+
+<div class="footer-nav">
+<h4 class="footer-title">Навигация</h4>
+<ul class="footer-links">
+<li><button onclick="router('home')">Главная</button></li>
+<li><button onclick="router('about')">О компании</button></li>
+<li><button onclick="router('services')">Услуги</button></li>
+<li><button onclick="router('documents')">Документы</button></li>
+<li><button onclick="router('contacts')">Контакты</button></li>
+</ul>
+</div>
+
+<div class="footer-contacts">
+<h4 class="footer-title">Контакты</h4>
+<ul class="footer-contact-list">
+<li class="footer-contact-item">
+<svg class="icon icon-small" viewBox="0 0 24 24">
+<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+</svg>
+<span>Нижегородская область</span>
+</li>
+<li class="footer-contact-item">
+<svg class="icon icon-small" viewBox="0 0 24 24">
+<path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+</svg>
+<span>AKALAN.HQ@YANDEX.RU</span>
+</li>
+<li class="footer-contact-item code">ИНН 5248047282</li>
+<li class="footer-contact-item code">ОГРН 1245200019459</li>
+</ul>
+</div>
+</div>
+
+<div class="footer-privacy">
+<button class="privacy-toggle" onclick="togglePrivacyContent()">
+<span class="privacy-toggle-text">Политика конфиденциальности</span>
+<svg id="policy-arrow" class="icon icon-small privacy-arrow" viewBox="0 0 24 24">
+<path d="M19 9l-7 7-7-7"/>
+</svg>
+</button>
+<div id="policy-content" class="policy-content">
+<div class="policy-text card-panel">
+<p><strong>1. Общие положения</strong><br>Настоящая политика обработки персональных данных составлена в соответствии с требованиями Федерального закона от 27.07.2006. №152-ФЗ «О персональных данных».</p>
+<p><strong>2. Сбор данных</strong><br>Мы собираем только те персональные данные, которые вы предоставляете добровольно при заполнении форм на сайте.</p>
+<p><strong>3. Использование данных</strong><br>Собранные данные используются исключительно для связи с вами и оказания услуг.</p>
+<p><strong>4. Защита данных</strong><br>Мы принимаем все необходимые меры для защиты ваших персональных данных от несанкционированного доступа.</p>
+<p><strong>5. Контакты</strong><br>По вопросам обработки персональных данных обращайтесь: AKALAN.HQ@YANDEX.RU</p>
+</div>
+</div>
+</div>
+
+<div class="footer-bottom">
+<p>&copy; 2026 ООО «АКАЛАН». Все права защищены.</p>
+<p>Выписка ЕГРЮЛ от 22.03.2026 № ЮЭ9965-26-50640408</p>
+</div>
+</div>
+</footer>
+
+<!-- Cookie Banner -->
+<div id="cookie-banner" class="cookie-banner">
+<div class="container">
+<div class="cookie-content">
+<div class="cookie-text">
+<p class="cookie-title">Мы используем файлы cookie</p>
+<p class="cookie-description">Для улучшения работы сайта и анализа трафика. Продолжая использовать сайт, вы соглашаетесь с нашей <a href="#" onclick="togglePrivacyContent(); return false;" class="link">политикой конфиденциальности</a>.</p>
+</div>
+<div class="cookie-buttons">
+<button class="btn-primary" onclick="acceptCookies()">Принять</button>
+<button class="btn-secondary" onclick="acceptCookies()">OK</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Modal -->
+<div id="privacy-modal" class="modal-overlay" onclick="closeModal(event)">
+<div class="modal" onclick="event.stopPropagation()">
+<button class="modal-close" onclick="closeModal()">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M6 18L18 6M6 6l12 12"/>
+</svg>
+</button>
+<h3 class="modal-title">Оставить заявку</h3>
+<p id="modal-service-name" class="modal-service"></p>
+<form id="modal-form" class="modal-form" onsubmit="handleModalSubmit(event)">
+<div class="form-group">
+<label class="form-label">Ваше имя *</label>
+<input type="text" class="form-input" required placeholder="Иван Иванов">
+</div>
+<div class="form-group">
+<label class="form-label">E-mail *</label>
+<input type="email" class="form-input" required placeholder="example@mail.ru">
+</div>
+<div class="form-group">
+<label class="form-label">Телефон</label>
+<input type="tel" class="form-input" placeholder="+7 (___) ___-__-__">
+</div>
+<div class="form-group">
+<label class="form-label">Сообщение</label>
+<textarea class="form-textarea" rows="3" placeholder="Опишите ваш запрос..."></textarea>
+</div>
+<div class="form-checkbox">
+<input type="checkbox" required id="modal-consent" class="checkbox-input">
+<label for="modal-consent" class="checkbox-label">
+Я принимаю <a href="#" onclick="togglePrivacyContent(); return false;" class="link">политику конфиденциальности</a> и согласен на обработку персональных данных
+</label>
+</div>
+<button type="submit" class="btn-primary btn-full btn-large">Отправить заявку</button>
+</form>
+</div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast">
+<div class="toast-icon success">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M5 13l4 4L19 7"/>
+</svg>
+</div>
+<div class="toast-content">
+<p class="toast-title">Скопировано!</p>
+<p class="toast-message">Текст скопирован в буфер обмена</p>
+</div>
+</div>
+
+<script>
+// ============================================
+// ООО «АКАЛАН» - JavaScript
+// Полностью автономный JS без внешних зависимостей
+// ============================================
+let pageHistory = ['home'];
+let currentTheme = 'light';
+
+function router(viewId) {
+document.querySelectorAll('.section').forEach(el => {
+el.classList.remove('section-active');
+el.classList.add('section-hidden');
+});
+
+const target = document.getElementById('view-' + viewId);
+if (target) {
+target.classList.remove('section-hidden');
+target.classList.add('section-active');
+window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+document.querySelectorAll('.nav-link').forEach(link => {
+link.classList.remove('active');
+if (link.getAttribute('data-page') === viewId) {
+link.classList.add('active');
+}
+});
+
+const mobileMenu = document.getElementById('mobile-menu');
+const overlay = document.getElementById('mobile-menu-overlay');
+mobileMenu.classList.remove('active');
+overlay.classList.remove('active');
+
+if (pageHistory[pageHistory.length - 1] !== viewId) {
+pageHistory.push(viewId);
+}
+
+updateBackButton();
+}
+
+function goBack() {
+if (pageHistory.length > 1) {
+pageHistory.pop();
+const previousPage = pageHistory[pageHistory.length - 1];
+router(previousPage);
+}
+}
+
+function updateBackButton() {
+const backBtn = document.getElementById('back-btn');
+if (pageHistory.length > 1 && pageHistory[pageHistory.length - 1] !== 'home') {
+backBtn.classList.add('visible');
+} else {
+backBtn.classList.remove('visible');
+}
+}
+
+function toggleMobileMenu() {
+const menu = document.getElementById('mobile-menu');
+const overlay = document.getElementById('mobile-menu-overlay');
+menu.classList.toggle('active');
+overlay.classList.toggle('active');
+}
+
+function openModal(serviceName) {
+const modal = document.getElementById('privacy-modal');
+const serviceNameEl = document.getElementById('modal-service-name');
+if (serviceName && serviceName !== 'general') {
+serviceNameEl.textContent = 'Услуга: ' + serviceName;
+serviceNameEl.style.display = 'block';
+} else {
+serviceNameEl.style.display = 'none';
+}
+modal.classList.add('active');
+}
+
+function closeModal(event) {
+if (event && event.target !== event.currentTarget) return;
+const modal = document.getElementById('privacy-modal');
+modal.classList.remove('active');
+}
+
+function handleFormSubmit(e) {
+e.preventDefault();
+const btn = e.target.querySelector('button[type="submit"]');
+const originalText = btn.innerHTML;
+btn.innerHTML = '<div class="loader"></div>';
+btn.disabled = true;
+
+setTimeout(function() {
+btn.innerHTML = originalText;
+btn.disabled = false;
+e.target.reset();
+showToast('Сообщение отправлено!', 'Мы свяжемся с вами в ближайшее время');
+}, 1500);
+}
+
+function handleModalSubmit(e) {
+e.preventDefault();
+const btn = e.target.querySelector('button[type="submit"]');
+const originalText = btn.innerHTML;
+btn.innerHTML = '<div class="loader"></div>';
+btn.disabled = true;
+
+setTimeout(function() {
+btn.innerHTML = originalText;
+btn.disabled = false;
+e.target.reset();
+closeModal();
+showToast('Заявка отправлена!', 'Мы свяжемся с вами в ближайшее время');
+}, 1500);
+}
+
+function showToast(title, message) {
+const toast = document.getElementById('toast');
+const toastTitle = toast.querySelector('.toast-title');
+const toastMessage = toast.querySelector('.toast-message');
+toastTitle.textContent = title;
+toastMessage.textContent = message;
+toast.classList.add('show');
+
+setTimeout(function() {
+toast.classList.remove('show');
+}, 3000);
+}
+
+function copyToClipboard(text) {
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(function() {
+showToast('Скопировано!', 'Текст скопирован в буфер обмена');
+}).catch(function(err) {
+fallbackCopyToClipboard(text);
+});
+} else {
+fallbackCopyToClipboard(text);
+}
+}
+
+function fallbackCopyToClipboard(text) {
+const textArea = document.createElement('textarea');
+textArea.value = text;
+textArea.style.position = 'fixed';
+textArea.style.left = '-999999px';
+document.body.appendChild(textArea);
+textArea.select();
+try {
+document.execCommand('copy');
+showToast('Скопировано!', 'Текст скопирован в буфер обмена');
+} catch (err) {
+console.error('Не удалось скопировать текст: ', err);
+}
+document.body.removeChild(textArea);
+}
+
+function toggleTheme() {
+const body = document.body;
+const icon = document.getElementById('theme-icon');
+if (body.classList.contains('dark')) {
+body.classList.remove('dark');
+currentTheme = 'light';
+localStorage.setItem('theme', 'light');
+icon.innerHTML = '<path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>';
+} else {
+body.classList.add('dark');
+currentTheme = 'dark';
+localStorage.setItem('theme', 'dark');
+icon.innerHTML = '<path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>';
+}
+}
+
+function checkTheme() {
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme === 'dark') {
+document.body.classList.add('dark');
+currentTheme = 'dark';
+const icon = document.getElementById('theme-icon');
+if (icon) {
+icon.innerHTML = '<path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>';
+}
+}
+}
+
+function checkCookies() {
+const accepted = localStorage.getItem('cookiesAccepted');
+if (!accepted) {
+setTimeout(function() {
+const banner = document.getElementById('cookie-banner');
+if (banner) {
+banner.classList.add('show');
+}
+}, 1000);
+}
+}
+
+function acceptCookies() {
+localStorage.setItem('cookiesAccepted', 'true');
+const banner = document.getElementById('cookie-banner');
+if (banner) {
+banner.classList.remove('show');
+}
+}
+
+function togglePrivacyContent() {
+const content = document.getElementById('policy-content');
+const arrow = document.getElementById('policy-arrow');
+if (content && arrow) {
+content.classList.toggle('active');
+arrow.classList.toggle('rotate');
+}
+}
+
+function toggleFaq(num) {
+const answer = document.getElementById('faq-answer-' + num);
+const icon = document.getElementById('faq-icon-' + num);
+if (answer && icon) {
+answer.classList.toggle('active');
+icon.classList.toggle('rotate');
+}
+}
+
+function scrollToTop() {
+window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+window.addEventListener('scroll', function() {
+const scrollTopBtn = document.getElementById('scroll-top');
+if (scrollTopBtn) {
+if (window.scrollY > 300) {
+scrollTopBtn.classList.add('visible');
+} else {
+scrollTopBtn.classList.remove('visible');
+}
+}
+});
+
+function initScrollAnimations() {
+const observer = new IntersectionObserver(function(entries) {
+entries.forEach(function(entry) {
+if (entry.isIntersecting) {
+entry.target.style.animationPlayState = 'running';
+}
+});
+}, {
+threshold: 0.1
+});
+
+document.querySelectorAll('.fade-in, .fade-in-up').forEach(function(el) {
+observer.observe(el);
+});
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+router('home');
+checkTheme();
+checkCookies();
+initScrollAnimations();
+preloadCriticalResources();
+});
+
+function preloadCriticalResources() {
+const logo = new Image();
+logo.src = 'https://image.qwenlm.ai/public_source/15eafe53-0fe0-48e0-b02c-c97f561c3ed4/1239a3018-7a2f-42e3-8747-8064c12ecb66.png';
+}
+
+function debounce(func, wait) {
+let timeout;
+return function executedFunction(...args) {
+const later = () => {
+clearTimeout(timeout);
+func(...args);
+};
+clearTimeout(timeout);
+timeout = setTimeout(later, wait);
+};
+}
+
+const optimizedScrollHandler = debounce(function() {
+const scrollTopBtn = document.getElementById('scroll-top');
+if (scrollTopBtn) {
+if (window.scrollY > 300) {
+scrollTopBtn.classList.add('visible');
+} else {
+scrollTopBtn.classList.remove('visible');
+}
+}
+}, 100);
+
+window.addEventListener('scroll', optimizedScrollHandler, { passive: true });
+
+console.log('ООО «АКАЛАН» - Сайт загружен');
+console.log('Версия: 1.0.0');
+console.log('Тема:', currentTheme);
+</script>
+</body>
+</html>
+

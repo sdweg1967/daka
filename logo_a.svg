@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_Слой_1" data-name="Слой_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 1000 1000">
+  <!-- Generator: Adobe Illustrator 30.1.0, SVG Export Plug-In . SVG Version: 2.1.1 Build 136)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: url(#_Безымянный_градиент_779);
+      }
+
+      .st1 {
+        fill: #fff;
+      }
+
+      .st2 {
+        fill: url(#_Безымянный_градиент_7792);
+      }
+
+      .st3 {
+        fill: url(#_Безымянный_градиент_7791);
+      }
+
+      .st4 {
+        fill: url(#_Безымянный_градиент_1184);
+      }
+    </style>
+    <linearGradient id="_Безымянный_градиент_1184" data-name="Безымянный градиент 1184" x1="125.31" y1="500" x2="874.69" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#edeae8"/>
+      <stop offset="0" stop-color="#dee0da"/>
+      <stop offset="0" stop-color="#b7c5b6"/>
+      <stop offset="0" stop-color="#789b7b"/>
+      <stop offset="0" stop-color="#21612b"/>
+      <stop offset="0" stop-color="#21612b"/>
+      <stop offset=".13" stop-color="#1e5226"/>
+      <stop offset=".26" stop-color="#1c3e20"/>
+      <stop offset=".52" stop-color="#09612d"/>
+      <stop offset=".69" stop-color="#0f5227"/>
+      <stop offset=".88" stop-color="#193d20"/>
+      <stop offset="1" stop-color="#1c3e20"/>
+      <stop offset="1" stop-color="#d8d8d8"/>
+    </linearGradient>
+    <linearGradient id="_Безымянный_градиент_779" data-name="Безымянный градиент 779" x1="198.83" y1="448.29" x2="801.17" y2="448.29" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#edeae8"/>
+      <stop offset="0" stop-color="#e6e2df"/>
+      <stop offset=".06" stop-color="#d7d3d1"/>
+      <stop offset=".19" stop-color="#b0acae"/>
+      <stop offset=".26" stop-color="#959195"/>
+      <stop offset=".52" stop-color="#f7f6f6"/>
+      <stop offset=".59" stop-color="#e8e7e7"/>
+      <stop offset=".71" stop-color="#c2c0c1"/>
+      <stop offset=".88" stop-color="#898588"/>
+      <stop offset="1" stop-color="#d8d8d8"/>
+      <stop offset="1" stop-color="#b0b0b0"/>
+    </linearGradient>
+    <linearGradient id="_Безымянный_градиент_7791" data-name="Безымянный градиент 779" x1="280.01" y1="530.76" x2="719.99" y2="530.76" xlink:href="#_Безымянный_градиент_779"/>
+    <linearGradient id="_Безымянный_градиент_7792" data-name="Безымянный градиент 779" x1="589.57" y1="637.64" x2="719.99" y2="637.64" xlink:href="#_Безымянный_градиент_779"/>
+  </defs>
+  <polyline class="st1" points="207.7 477.23 197.23 457.04 189.61 427.28"/>
+  <polyline class="st1" points="372.12 456.07 404.69 452.54 398.71 451.85 375.86 456.06"/>
+  <circle class="st4" cx="500" cy="500" r="374.69"/>
+  <path class="st0" d="M346.88,290.33c-94.02,66.19-142.09,180.42-124.12,299.18,5.42,35.79,17.83,67.32,32.25,100.54-101.84-138.9-58.64-336.2,76.6-430.31,128.35-89.3,297.41-63.73,399.08,58.16,63.16,75.72,86.34,181.14,59.4,278.76l3.05-42.33c6.2-85.93-29.75-165.79-86.08-225.14-96.73-101.91-246.17-119.14-360.19-38.86Z"/>
+  <path class="st3" d="M398.98,595.39c-23.67,20.46-41.06,43.85-48.11,72.97-11.66,48.11,22.69,78.78,65.12,91.63,44.8,13.57,90.85,16.97,137.25,11.07,31.25-3.98,57.43-15.01,85.79-28.61-91.9,64.38-212.58,66.73-310.43,13.3-17.6-9.61-33.69-19.14-48.58-32.87l195.65-405.05,22.82-47.43c3.54-2.99,15.35-3.56,17.35.78l117.06,254.15c-21.72-5.57-36.21-9.66-56.25-12.32l-78.29-167.65-92.16,190.08c99.95-39.92,228.59-25.59,313.79,36.73-27.59-10.96-52.46-21.32-81.16-26.56-82.65-16.26-173.68-7.4-239.84,49.79Z"/>
+  <polyline class="st2" points="589.57 542.77 647.97 732.51 719.99 732.51 641.92 549.79"/>
+</svg>
